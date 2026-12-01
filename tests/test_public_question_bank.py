@@ -23,14 +23,24 @@ class PublicBankTests(unittest.TestCase):
         bank=json.loads((ROOT/"data/question-bank.json").read_text(encoding="utf-8"))
         rows=bank["questions"]
         self.assertEqual(bank["version"],1)
-        self.assertGreaterEqual(len(rows),301)
+        self.assertGreaterEqual(len(rows),358)
+        supplied=[q for q in rows if q.get("sourceType")=="team"]
+        self.assertEqual(len(supplied),57)
+        self.assertEqual({q["topicOrder"] for q in supplied},set(range(1,13)))
+        self.assertEqual([q["questionOrder"] for q in supplied],list(range(1,58)))
+        self.assertEqual(len({q["topic"] for q in supplied}),12)
+        self.assertTrue(all(q["sourceLabel"] and q["collection"]=="manual_qa_01" for q in supplied))
+        self.assertNotIn("app.notion.com",json.dumps(supplied))
+        self.assertNotIn("quản lý CV",supplied[0]["answer"])
         self.assertEqual(len({q["id"] for q in rows}),len(rows))
         by_skill={}
         for q in rows:
             self.assertTrue(q["question"].strip() and q["answer"].strip())
-            self.assertTrue(q["source"].startswith("https://"))
+            if q.get("sourceType")!="team":
+                self.assertTrue(q["source"].startswith("https://"))
             self.assertIn(q["difficulty"],["Kiến thức chung","Nền tảng","Thực hành","Nâng cao"])
-            by_skill.setdefault(q["skill"],[]).append(q)
+            if q.get("sourceType")!="team":
+                by_skill.setdefault(q["skill"],[]).append(q)
         self.assertGreaterEqual(len(by_skill),43)
         for skill,items in by_skill.items():
             self.assertGreaterEqual(len(items),7,skill)
@@ -66,7 +76,7 @@ vm.runInContext([
  'assert(defaultQuestions.length>=301&&questions.length===0,"Shared bank separate from personal storage");',
  'all=[{experience_text:"5 năm",skills:["SQL/Database","Playwright"]}];',
  '$("#targetExperience").value="5";$("#questionScope").value="cohort";setUpskillMode("questions");',
- 'assert($("#questionTitle").textContent.includes("10 câu"),"Five questions per skill in target");',
+ 'assert($("#questionTitle").textContent.includes("15 câu"),"Original ten plus five team SQL questions");',
  'assert($("#questionList").children.length===2,"Two skill groups");',
  'assert(!$("#questionList").children[0].open,"Groups collapsed by default");',
  '$("#questionSkillFilter").value="sql/database";renderQuestions();',
@@ -80,6 +90,13 @@ vm.runInContext([
  'assert($("#questionTitle").textContent.includes("Toàn bộ kho"),"All skills scope");',
  'assert($("#questionList").children.length>=43,"All skills accessible");',
  'assert($("#questionLibraryList").children.length===0,"No duplicated public archive");',
+ '$("#questionScope").value="team";$("#questionSkillFilter").value="";renderQuestions();',
+ 'assert($("#questionTitle").textContent.includes("12 chủ đề (57 câu)"),"All manager questions regardless of JD");',
+ 'assert($("#questionList").children.length===12,"Twelve original topic groups");',
+ 'assert($("#questionList").children[0].children[0].textContent.startsWith("1. Tổng quan"),"Original topic order");',
+ 'const teamCard=questionItem(defaultQuestions.find(q=>q.sourceType==="team"));assert(teamCard.children[3].textContent.includes("Câu 1")&&!teamCard.children[3].href,"Team source attribution without private URL");',
+ '$("#targetExperience").value="1";all=[];renderQuestions();assert($("#questionTitle").textContent.includes("57 câu"),"Team collection independent of live cohort");',
+ '$("#questionScope").value="all";$("#questionSkillFilter").value="";renderQuestions();',
  '$("#questionSearch").value="INNER JOIN";renderQuestions();assert($("#questionList").children.length>=1,"Search includes public answers");'
 ].join("\n"),ctx);
 """
