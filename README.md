@@ -1,3 +1,9 @@
+## Supplied manual QA interview collection
+
+The shared bank now also includes 57 questions supplied by the project owner, organized in the original 12 topics and numbered 1–57. Use **Bộ câu hỏi phỏng vấn QA (57 câu)** in the question scope selector to study them independently of JD filters. Each item is tagged with its source and original section, and mapped to an existing skill label for cohort search. Suggested experience labels (3–6 years, >5 years, Intermediate, Expert) are editorial learning tags, not supplied requirements. The general answer guidance is retained; a personal project-specific example in question 1 and the internal Notion URL are intentionally not published. The original 301 questions remain unchanged. The shared bank is read-only; individual questions can be copied into a private editable bank.
+
+---
+
 ## Shared question bank (December 2026)
 
 The public bank lives in `data/question-bank.json`: 301 original Vietnamese questions and suggested answers across all 43 skill labels in the 30 November 2026 snapshot, with seven questions per skill (four shared concepts and one each at foundation, applied, and advanced difficulty). Each supported experience bucket gets five questions per skill; overlapping questions are reused rather than duplicated. The assigned year bands are learning suggestions, not qualifications established by JD data. Each item links to a topic reference from the documentation reviewed during authoring; scenario answers and examples are original educational synthesis, not copied interview transcripts, official exam questions or certified answers.
