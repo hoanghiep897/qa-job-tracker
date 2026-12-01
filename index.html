@@ -177,8 +177,8 @@ button{padding:10px 15px;border:0;border-radius:9px;background:#175caa;color:whi
 </section></section>
 <section id="upskill-questions" class="card section" hidden>
 <h2 id="questionTitle">Bộ câu hỏi</h2>
-<p class="muted">Kho câu hỏi chung được biên soạn từ chủ đề trong tài liệu tham khảo, không phải câu hỏi phỏng vấn được trích từ JD. Mỗi mốc năm là gợi ý độ khó. Câu hỏi tự thêm hoặc bản sao cá nhân chỉ lưu trên trình duyệt này.</p>
-<div class="question-controls"><div><label class="field" for="questionScope">Phạm vi ôn luyện</label><select id="questionScope"><option value="cohort">Kỹ năng trong nhóm JD đang chọn</option><option value="all">Toàn bộ kho — mọi kỹ năng và mốc</option></select></div><div><label class="field" for="questionSkillFilter">Kỹ năng</label><select id="questionSkillFilter"><option value="">Tất cả kỹ năng</option></select></div><div><label class="field" for="questionSearch">Tìm trong câu hỏi và đáp án</label><input type="search" id="questionSearch" placeholder="Nhập từ khóa…"></div></div>
+<p class="muted">Kho câu hỏi chung gồm câu hỏi biên soạn theo tài liệu tham khảo và bộ câu hỏi Manual QA do quản lý cung cấp. Đây không phải câu hỏi được trích từ JD. Mỗi mốc năm là gợi ý độ khó. Câu hỏi tự thêm hoặc bản sao cá nhân chỉ lưu trên trình duyệt này.</p>
+<div class="question-controls"><div><label class="field" for="questionScope">Phạm vi ôn luyện</label><select id="questionScope"><option value="cohort">Kỹ năng trong nhóm JD đang chọn</option><option value="team">Bộ câu hỏi Manual QA của quản lý (57 câu)</option><option value="all">Toàn bộ kho — mọi kỹ năng và mốc</option></select></div><div><label class="field" for="questionSkillFilter">Kỹ năng</label><select id="questionSkillFilter"><option value="">Tất cả kỹ năng</option></select></div><div><label class="field" for="questionSearch">Tìm trong câu hỏi và đáp án</label><input type="search" id="questionSearch" placeholder="Nhập từ khóa…"></div></div>
 <div class="question-actions"><button type="button" id="questionAdd">+ Thêm câu hỏi</button><a class="file-action bank-download" href="data/question-bank.json" download="qa-job-tracker-question-bank.json">Tải kho chung JSON</a><button class="secondary" type="button" id="questionExport">Xuất câu cá nhân</button><input id="questionImport" type="file" accept=".json,application/json" class="visually-hidden"><label class="file-action" for="questionImport">Nhập JSON</label></div>
 <p id="bankStatus" class="insight-note" role="status">Đang tải kho câu hỏi chung…</p><p id="questionStatus" class="muted" role="status" aria-live="polite"></p>
 <form id="questionForm" hidden>
@@ -518,7 +518,7 @@ function questionItem(q){
  const detail=makeNode("details",undefined,"question-item");
  if(q.builtin){
    detail.append(makeNode("summary",q.question),makeNode("p",q.answer,"q-answer"),makeNode("p","Kho chung · "+q.difficulty+" · "+q.levels.join(" · "),"q-meta"));
-   const link=makeNode("a","Tài liệu tham khảo theo chủ đề","q-source");link.href=q.source;link.target="_blank";link.rel="noopener noreferrer";
+   const link=q.sourceType==="team"?makeNode("p",q.sourceLabel+" · Câu "+q.questionOrder+" · "+q.topic,"q-meta"):makeNode("a","Tài liệu tham khảo theo chủ đề","q-source");if(q.sourceType!=="team"){link.href=q.source;link.target="_blank";link.rel="noopener noreferrer";}
    const actions=makeNode("div",undefined,"q-row-actions"),copy=makeNode("button","Sao chép để chỉnh sửa","secondary");copy.type="button";
    copy.addEventListener("click",()=>{openQuestionForm({...q,id:null});$("#questionFormTitle").textContent="Tạo bản sao cá nhân";$("#questionStatus").textContent="Bản gốc trong kho chung không thay đổi."});
    actions.append(copy);detail.append(link,actions);return detail;
@@ -536,32 +536,33 @@ function questionItem(q){
  });
  actions.append(edit,del);detail.append(actions);return detail;
 }
-function renderQuestionGroups(container,items,empty,{expand=false}={}){
+function renderQuestionGroups(container,items,empty,{expand=false,byTopic=false}={}){
  container.replaceChildren();if(!items.length){container.textContent=empty;return}
  const groups=new Map();
- for(const q of items){const key=qKey(q.skill);if(!groups.has(key))groups.set(key,{name:q.skill,items:[]});groups.get(key).items.push(q)}
- for(const group of [...groups.values()].sort((a,b)=>a.name.localeCompare(b.name,"vi"))){
+ for(const q of items){const name=byTopic?q.topic:q.skill,key=qKey(name);if(!groups.has(key))groups.set(key,{name,order:q.topicOrder||0,items:[]});groups.get(key).items.push(q)}
+ for(const group of [...groups.values()].sort((a,b)=>byTopic?a.order-b.order:a.name.localeCompare(b.name,"vi"))){
    const section=makeNode("details",undefined,"question-group");section.open=expand;
-   section.append(makeNode("summary",group.name+" · "+group.items.length+" câu","question-group-title"));
+   section.append(makeNode("summary",(byTopic?group.order+". ":"")+group.name+" · "+group.items.length+" câu","question-group-title"));
    for(const q of group.items)section.append(questionItem(q));container.append(section);
  }
 }
 function renderQuestions(){
- const {label,ranking}=targetSkillData(),filter=$("#questionSkillFilter"),whole=$("#questionScope").value==="all";
+ const {label,ranking}=targetSkillData(),filter=$("#questionSkillFilter"),scope=$("#questionScope").value,whole=scope==="all",team=scope==="team";
  const library=[...defaultQuestions,...questions];
- const options=whole?questionSkillOptions():ranking;
+ const teamQuestions=defaultQuestions.filter(q=>q.sourceType==="team");
+ const options=team?[...new Map(teamQuestions.map(q=>[qKey(q.skill),{key:qKey(q.skill),name:q.skill}])).values()].sort((a,b)=>a.name.localeCompare(b.name,"vi")):whole?questionSkillOptions():ranking;
  fillQuestionSelect(filter,options,filter.value,"Tất cả kỹ năng");
- const cohortQuestions=whole?library:questionsForTarget(library,label,ranking);
+ const cohortQuestions=team?teamQuestions:whole?library:questionsForTarget(library,label,ranking);
  const term=qKey($("#questionSearch").value);
  const visible=cohortQuestions.filter(q=>(!filter.value||qKey(q.skill)===filter.value)&&(!term||qKey(q.skill+" "+q.question+" "+q.answer).includes(term)));
- $("#questionTitle").textContent="Bộ câu hỏi · "+(whole?"Toàn bộ kho":label)+" · "+options.length+" kỹ năng ("+cohortQuestions.length+" câu)";
+ $("#questionTitle").textContent="Bộ câu hỏi · "+(team?"Manual QA của quản lý":whole?"Toàn bộ kho":label)+" · "+(team?new Set(teamQuestions.map(q=>q.topic)).size+" chủ đề":options.length+" kỹ năng")+" ("+cohortQuestions.length+" câu)";
  const covered=new Set(defaultQuestions.map(q=>qKey(q.skill)));
  const missing=ranking.filter(x=>!covered.has(x.key));
  $("#bankStatus").textContent=bankLoadState==="ready"
-   ?"Kho chung: "+defaultQuestions.length+" câu · "+covered.size+" kỹ năng · "+questions.length+" câu cá nhân"+
-     (!whole&&missing.length?" · "+missing.length+" kỹ năng mới chưa có câu mặc định: "+missing.map(x=>x.name).join(", "):"")
+   ?"Kho chung: "+defaultQuestions.length+" câu · "+covered.size+" kỹ năng · "+questions.length+" câu cá nhân"+(team?" · Bộ riêng giữ nguyên 12 chủ đề, không lọc theo mốc kinh nghiệm đang chọn.":" · "+teamQuestions.length+" câu từ quản lý")+
+     (!whole&&!team&&missing.length?" · "+missing.length+" kỹ năng mới chưa có câu mặc định: "+missing.map(x=>x.name).join(", "):"")
    :bankLoadState==="error"?"Chưa tải được kho chung. Hãy tải lại trang; câu cá nhân vẫn có thể dùng.":"Đang tải kho câu hỏi chung…";
- renderQuestionGroups($("#questionList"),visible,"Chưa có câu hỏi phù hợp. Hãy đổi bộ lọc hoặc tự thêm.",{expand:Boolean(filter.value||term)});
+ renderQuestionGroups($("#questionList"),visible,"Chưa có câu hỏi phù hợp. Hãy đổi bộ lọc hoặc tự thêm.",{expand:Boolean(filter.value||term),byTopic:team});
  // Archive only personal questions, never duplicate the entire public bank.
  renderQuestionGroups($("#questionLibraryList"),questions.filter(q=>!cohortQuestions.some(x=>x.id===q.id)),"Không có câu cá nhân ngoài nhóm đang xem.");
  if(qStorageError)$("#questionStatus").textContent=qStorageError;
@@ -569,6 +570,11 @@ function renderQuestions(){
 function parseDefaultBank(raw){
  const parsed=JSON.parse(raw),items=parseQuestionFile(raw),meta=parsed.questions;
  return items.map((q,i)=>{
+   const item=meta[i];
+   if(item.sourceType==="team"){
+     if(item.collection!=="manual_qa_01"||typeof item.sourceLabel!=="string"||typeof item.topic!=="string"||!Number.isInteger(item.topicOrder)||!Number.isInteger(item.questionOrder)||!["Thực hành","Nâng cao"].includes(item.difficulty))throw Error("Invalid team question metadata");
+     return {...q,builtin:true,sourceType:"team",sourceLabel:item.sourceLabel,collection:item.collection,topic:item.topic,topicOrder:item.topicOrder,questionOrder:item.questionOrder,difficulty:item.difficulty};
+   }
    const source=String(meta[i].source||"");let url;
    try{url=new URL(source)}catch(e){throw Error("Invalid source URL")}
    if(url.protocol!=="https:")throw Error("Invalid source protocol");
