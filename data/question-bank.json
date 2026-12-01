@@ -1,0 +1,2672 @@
+{
+  "version": 1,
+  "questions": [
+    {
+      "id": "bank_01_1",
+      "skill": "Security test",
+      "levels": [
+        "1 năm",
+        "2 năm",
+        "3 năm",
+        "4 năm",
+        "5 năm",
+        "6 năm",
+        "Trên 5 năm",
+        "Entry Level",
+        "Intermediate",
+        "Expert"
+      ],
+      "question": "Authentication khác authorization thế nào?",
+      "answer": "Authentication xác định người dùng là ai; authorization xác định quyền thực hiện hành động. Kiểm tra cả người chưa đăng nhập và tài khoản có quyền hạn khác nhau trên môi trường được phép.",
+      "createdAt": "2026-12-01",
+      "difficulty": "Kiến thức chung",
+      "source": "https://wstg.owasp.org/"
+    },
+    {
+      "id": "bank_01_2",
+      "skill": "Security test",
+      "levels": [
+        "1 năm",
+        "2 năm",
+        "3 năm",
+        "4 năm",
+        "5 năm",
+        "6 năm",
+        "Trên 5 năm",
+        "Entry Level",
+        "Intermediate",
+        "Expert"
+      ],
+      "question": "Vì sao cần kiểm tra session sau logout?",
+      "answer": "Token/session cũ phải bị vô hiệu theo thiết kế; kiểm tra truy cập lại trang bảo vệ và thao tác qua API. Không chỉ dựa vào việc giao diện chuyển về trang login.",
+      "createdAt": "2026-12-01",
+      "difficulty": "Kiến thức chung",
+      "source": "https://wstg.owasp.org/"
+    },
+    {
+      "id": "bank_01_3",
+      "skill": "Security test",
+      "levels": [
+        "1 năm",
+        "2 năm",
+        "3 năm",
+        "4 năm",
+        "5 năm",
+        "6 năm",
+        "Trên 5 năm",
+        "Entry Level",
+        "Intermediate",
+        "Expert"
+      ],
+      "question": "Phân biệt kiểm thử bảo mật tĩnh và động?",
+      "answer": "Tĩnh xem mã, cấu hình hoặc dependency mà không cần chạy ứng dụng; động quan sát hành vi ứng dụng đang chạy. Hai phương pháp bổ sung, không thay thế nhau.",
+      "createdAt": "2026-12-01",
+      "difficulty": "Kiến thức chung",
+      "source": "https://wstg.owasp.org/"
+    },
+    {
+      "id": "bank_01_4",
+      "skill": "Security test",
+      "levels": [
+        "1 năm",
+        "2 năm",
+        "3 năm",
+        "4 năm",
+        "5 năm",
+        "6 năm",
+        "Trên 5 năm",
+        "Entry Level",
+        "Intermediate",
+        "Expert"
+      ],
+      "question": "Một báo cáo lỗi bảo mật cần gì?",
+      "answer": "Phạm vi được phép, phiên bản, điều kiện tái hiện, tác động, bằng chứng đã che dữ liệu nhạy cảm và đề xuất xử lý. Phân loại theo rủi ro thực tế, không chỉ theo tên lỗ hổng.",
+      "createdAt": "2026-12-01",
+      "difficulty": "Kiến thức chung",
+      "source": "https://wstg.owasp.org/"
+    },
+    {
+      "id": "bank_01_5",
+      "skill": "Security test",
+      "levels": [
+        "1 năm",
+        "2 năm",
+        "Entry Level"
+      ],
+      "question": "Bạn kiểm tra chức năng đổi mật khẩu thế nào?",
+      "answer": "Dùng tài khoản thử nghiệm: mật khẩu cũ đúng/sai, quy tắc mật khẩu, xác nhận, trạng thái phiên và thông báo lỗi không lộ thông tin.",
+      "createdAt": "2026-12-01",
+      "difficulty": "Nền tảng",
+      "source": "https://wstg.owasp.org/"
+    },
+    {
+      "id": "bank_01_6",
+      "skill": "Security test",
+      "levels": [
+        "3 năm",
+        "4 năm",
+        "Intermediate"
+      ],
+      "question": "Thiết kế test quyền truy cập cho ứng dụng có ba vai trò?",
+      "answer": "Lập ma trận vai trò × tài nguyên × hành động, kiểm cả quyền sở hữu và truy cập qua API, có ca cho phép lẫn từ chối. Sử dụng dữ liệu giả lập.",
+      "createdAt": "2026-12-01",
+      "difficulty": "Thực hành",
+      "source": "https://wstg.owasp.org/"
+    },
+    {
+      "id": "bank_01_7",
+      "skill": "Security test",
+      "levels": [
+        "5 năm",
+        "6 năm",
+        "Trên 5 năm",
+        "Expert"
+      ],
+      "question": "Làm sao tích hợp security testing vào release?",
+      "answer": "Ưu tiên tài sản và rủi ro, kết hợp kiểm tra dependency, cấu hình, xác thực/phân quyền và review thủ công; dùng môi trường được ủy quyền, đặt tiêu chí xử lý phát hiện và theo dõi retest.",
+      "createdAt": "2026-12-01",
+      "difficulty": "Nâng cao",
+      "source": "https://wstg.owasp.org/"
+    },
+    {
+      "id": "bank_02_1",
+      "skill": "Burp Suite",
+      "levels": [
+        "1 năm",
+        "2 năm",
+        "3 năm",
+        "4 năm",
+        "5 năm",
+        "6 năm",
+        "Trên 5 năm",
+        "Entry Level",
+        "Intermediate",
+        "Expert"
+      ],
+      "question": "Burp Suite hỗ trợ công việc QA bảo mật nào?",
+      "answer": "Quan sát và phân tích request/response HTTP trong phạm vi được cho phép, kiểm tra hành vi xác thực, phân quyền và dữ liệu. Nó không tự chứng minh toàn bộ ứng dụng an toàn.",
+      "createdAt": "2026-12-01",
+      "difficulty": "Kiến thức chung",
+      "source": "https://portswigger.net/burp/documentation/desktop"
+    },
+    {
+      "id": "bank_02_2",
+      "skill": "Burp Suite",
+      "levels": [
+        "1 năm",
+        "2 năm",
+        "3 năm",
+        "4 năm",
+        "5 năm",
+        "6 năm",
+        "Trên 5 năm",
+        "Entry Level",
+        "Intermediate",
+        "Expert"
+      ],
+      "question": "Proxy và Repeater khác nhau thế nào?",
+      "answer": "Proxy ghi nhận lưu lượng từ trình duyệt; Repeater cho phép gửi lại một request trong môi trường thử nghiệm để đối chiếu hành vi.",
+      "createdAt": "2026-12-01",
+      "difficulty": "Kiến thức chung",
+      "source": "https://portswigger.net/burp/documentation/desktop"
+    },
+    {
+      "id": "bank_02_3",
+      "skill": "Burp Suite",
+      "levels": [
+        "1 năm",
+        "2 năm",
+        "3 năm",
+        "4 năm",
+        "5 năm",
+        "6 năm",
+        "Trên 5 năm",
+        "Entry Level",
+        "Intermediate",
+        "Expert"
+      ],
+      "question": "Tại sao phải giới hạn scope của project?",
+      "answer": "Để tránh gửi lưu lượng thử nghiệm đến hệ thống không được ủy quyền, giảm nhiễu và bảo vệ dữ liệu người dùng.",
+      "createdAt": "2026-12-01",
+      "difficulty": "Kiến thức chung",
+      "source": "https://portswigger.net/burp/documentation/desktop"
+    },
+    {
+      "id": "bank_02_4",
+      "skill": "Burp Suite",
+      "levels": [
+        "1 năm",
+        "2 năm",
+        "3 năm",
+        "4 năm",
+        "5 năm",
+        "6 năm",
+        "Trên 5 năm",
+        "Entry Level",
+        "Intermediate",
+        "Expert"
+      ],
+      "question": "Khi lưu bằng chứng từ Burp cần chú ý gì?",
+      "answer": "Che cookie, token, mật khẩu và dữ liệu cá nhân; lưu request tối thiểu cần thiết, thời điểm và kết quả mong đợi/thực tế.",
+      "createdAt": "2026-12-01",
+      "difficulty": "Kiến thức chung",
+      "source": "https://portswigger.net/burp/documentation/desktop"
+    },
+    {
+      "id": "bank_02_5",
+      "skill": "Burp Suite",
+      "levels": [
+        "1 năm",
+        "2 năm",
+        "Entry Level"
+      ],
+      "question": "Bạn kiểm tra request login trong lab nội bộ như thế nào?",
+      "answer": "Quan sát method, content type, mã trạng thái và thông báo; so sánh dữ liệu hợp lệ và không hợp lệ bằng tài khoản thử nghiệm, không ghi mật khẩu thật.",
+      "createdAt": "2026-12-01",
+      "difficulty": "Nền tảng",
+      "source": "https://portswigger.net/burp/documentation/desktop"
+    },
+    {
+      "id": "bank_02_6",
+      "skill": "Burp Suite",
+      "levels": [
+        "3 năm",
+        "4 năm",
+        "Intermediate"
+      ],
+      "question": "Làm sao phân biệt lỗi ứng dụng với lỗi cấu hình proxy?",
+      "answer": "So sánh request gốc và request qua proxy; kiểm tra chứng chỉ lab, kết nối, redirect và log phía ứng dụng trước khi kết luận.",
+      "createdAt": "2026-12-01",
+      "difficulty": "Thực hành",
+      "source": "https://portswigger.net/burp/documentation/desktop"
+    },
+    {
+      "id": "bank_02_7",
+      "skill": "Burp Suite",
+      "levels": [
+        "5 năm",
+        "6 năm",
+        "Trên 5 năm",
+        "Expert"
+      ],
+      "question": "Bạn đánh giá chất lượng báo cáo từ công cụ scanner thế nào?",
+      "answer": "Xác minh phát hiện bằng ca kiểm thử an toàn, loại false positive, xác định tác động và phạm vi; không coi số phát hiện tự động là độ bao phủ bảo mật.",
+      "createdAt": "2026-12-01",
+      "difficulty": "Nâng cao",
+      "source": "https://portswigger.net/burp/documentation/desktop"
+    },
+    {
+      "id": "bank_03_1",
+      "skill": "SQL/Database",
+      "levels": [
+        "1 năm",
+        "2 năm",
+        "3 năm",
+        "4 năm",
+        "5 năm",
+        "6 năm",
+        "Trên 5 năm",
+        "Entry Level",
+        "Intermediate",
+        "Expert"
+      ],
+      "question": "INNER JOIN và LEFT JOIN khác nhau ra sao?",
+      "answer": "INNER JOIN chỉ lấy các hàng khớp điều kiện nối; LEFT JOIN giữ mọi hàng bên trái, phần không khớp bên phải nhận NULL. Ví dụ tìm khách hàng chưa có đơn bằng LEFT JOIN và điều kiện ID đơn IS NULL.",
+      "createdAt": "2026-12-01",
+      "difficulty": "Kiến thức chung",
+      "source": "https://www.postgresql.org/docs/current/tutorial.html"
+    },
+    {
+      "id": "bank_03_2",
+      "skill": "SQL/Database",
+      "levels": [
+        "1 năm",
+        "2 năm",
+        "3 năm",
+        "4 năm",
+        "5 năm",
+        "6 năm",
+        "Trên 5 năm",
+        "Entry Level",
+        "Intermediate",
+        "Expert"
+      ],
+      "question": "WHERE và HAVING khác nhau thế nào?",
+      "answer": "WHERE lọc hàng trước khi nhóm; HAVING lọc nhóm sau GROUP BY. Ví dụ HAVING COUNT(*) > 1 để tìm khóa nghiệp vụ bị trùng.",
+      "createdAt": "2026-12-01",
+      "difficulty": "Kiến thức chung",
+      "source": "https://www.postgresql.org/docs/current/tutorial.html"
+    },
+    {
+      "id": "bank_03_3",
+      "skill": "SQL/Database",
+      "levels": [
+        "1 năm",
+        "2 năm",
+        "3 năm",
+        "4 năm",
+        "5 năm",
+        "6 năm",
+        "Trên 5 năm",
+        "Entry Level",
+        "Intermediate",
+        "Expert"
+      ],
+      "question": "Primary key, foreign key và unique constraint dùng làm gì?",
+      "answer": "Primary key định danh hàng; foreign key duy trì liên kết tham chiếu; unique constraint ngăn giá trị trùng theo quy tắc DB. Kiểm tra cả insert/update sai và xử lý NULL theo hệ quản trị.",
+      "createdAt": "2026-12-01",
+      "difficulty": "Kiến thức chung",
+      "source": "https://www.postgresql.org/docs/current/tutorial.html"
+    },
+    {
+      "id": "bank_03_4",
+      "skill": "SQL/Database",
+      "levels": [
+        "1 năm",
+        "2 năm",
+        "3 năm",
+        "4 năm",
+        "5 năm",
+        "6 năm",
+        "Trên 5 năm",
+        "Entry Level",
+        "Intermediate",
+        "Expert"
+      ],
+      "question": "Transaction và ACID là gì?",
+      "answer": "Transaction gom thao tác thành đơn vị nhất quán. ACID gồm atomicity, consistency, isolation, durability; kiểm tra commit, rollback và hành vi đồng thời.",
+      "createdAt": "2026-12-01",
+      "difficulty": "Kiến thức chung",
+      "source": "https://www.postgresql.org/docs/current/tutorial.html"
+    },
+    {
+      "id": "bank_03_5",
+      "skill": "SQL/Database",
+      "levels": [
+        "1 năm",
+        "2 năm",
+        "Entry Level"
+      ],
+      "question": "Viết truy vấn tìm email trùng?",
+      "answer": "SELECT email, COUNT(*) FROM users GROUP BY email HAVING COUNT(*) > 1; xác định trước có tính NULL và khác biệt hoa thường không.",
+      "createdAt": "2026-12-01",
+      "difficulty": "Nền tảng",
+      "source": "https://www.postgresql.org/docs/current/tutorial.html"
+    },
+    {
+      "id": "bank_03_6",
+      "skill": "SQL/Database",
+      "levels": [
+        "3 năm",
+        "4 năm",
+        "Intermediate"
+      ],
+      "question": "Làm thế nào kiểm tra dữ liệu giữa hai bảng nguồn/đích?",
+      "answer": "Đối chiếu khóa, số lượng, tổng nghiệp vụ, hàng thiếu/thừa và giá trị từng cột; dùng JOIN hoặc EXCEPT nếu DB hỗ trợ. Chuẩn hóa kiểu, timezone và NULL trước khi so sánh.",
+      "createdAt": "2026-12-01",
+      "difficulty": "Thực hành",
+      "source": "https://www.postgresql.org/docs/current/tutorial.html"
+    },
+    {
+      "id": "bank_03_7",
+      "skill": "SQL/Database",
+      "levels": [
+        "5 năm",
+        "6 năm",
+        "Trên 5 năm",
+        "Expert"
+      ],
+      "question": "Kiểm thử giao dịch đồng thời tránh mất cập nhật thế nào?",
+      "answer": "Dùng hai phiên với lịch thao tác kiểm soát được, kiểm tra ràng buộc, mức cô lập và trạng thái cuối. Xác minh rollback/retry khi xung đột và không tạo tác dụng phụ trùng.",
+      "createdAt": "2026-12-01",
+      "difficulty": "Nâng cao",
+      "source": "https://www.postgresql.org/docs/current/tutorial.html"
+    },
+    {
+      "id": "bank_04_1",
+      "skill": "C#/.NET",
+      "levels": [
+        "1 năm",
+        "2 năm",
+        "3 năm",
+        "4 năm",
+        "5 năm",
+        "6 năm",
+        "Trên 5 năm",
+        "Entry Level",
+        "Intermediate",
+        "Expert"
+      ],
+      "question": "Value type và reference type khác gì?",
+      "answer": "Value type lưu giá trị theo ngữ nghĩa sao chép; reference type biến giữ tham chiếu đối tượng. Khi test cần lưu ý thay đổi trạng thái dùng chung.",
+      "createdAt": "2026-12-01",
+      "difficulty": "Kiến thức chung",
+      "source": "https://learn.microsoft.com/en-US/dotnet/core/testing/"
+    },
+    {
+      "id": "bank_04_2",
+      "skill": "C#/.NET",
+      "levels": [
+        "1 năm",
+        "2 năm",
+        "3 năm",
+        "4 năm",
+        "5 năm",
+        "6 năm",
+        "Trên 5 năm",
+        "Entry Level",
+        "Intermediate",
+        "Expert"
+      ],
+      "question": "Tại sao dùng async Task thay cho async void trong test?",
+      "answer": "Task cho runner chờ hoàn thành và quan sát exception. async void khó theo dõi kết quả; chỉ phù hợp với một số event handler.",
+      "createdAt": "2026-12-01",
+      "difficulty": "Kiến thức chung",
+      "source": "https://learn.microsoft.com/en-US/dotnet/core/testing/"
+    },
+    {
+      "id": "bank_04_3",
+      "skill": "C#/.NET",
+      "levels": [
+        "1 năm",
+        "2 năm",
+        "3 năm",
+        "4 năm",
+        "5 năm",
+        "6 năm",
+        "Trên 5 năm",
+        "Entry Level",
+        "Intermediate",
+        "Expert"
+      ],
+      "question": "MSTest, NUnit và xUnit dùng để làm gì?",
+      "answer": "Đều là framework test .NET, hỗ trợ khai báo test và assertion; lựa chọn dựa vào convention dự án, runner, fixture và hỗ trợ đội.",
+      "createdAt": "2026-12-01",
+      "difficulty": "Kiến thức chung",
+      "source": "https://learn.microsoft.com/en-US/dotnet/core/testing/"
+    },
+    {
+      "id": "bank_04_4",
+      "skill": "C#/.NET",
+      "levels": [
+        "1 năm",
+        "2 năm",
+        "3 năm",
+        "4 năm",
+        "5 năm",
+        "6 năm",
+        "Trên 5 năm",
+        "Entry Level",
+        "Intermediate",
+        "Expert"
+      ],
+      "question": "Dependency injection giúp kiểm thử thế nào?",
+      "answer": "Truyền dependency qua constructor/interface để thay dịch vụ thật bằng fake hoặc stub. Unit test có thể cô lập logic mà không gọi mạng thật.",
+      "createdAt": "2026-12-01",
+      "difficulty": "Kiến thức chung",
+      "source": "https://learn.microsoft.com/en-US/dotnet/core/testing/"
+    },
+    {
+      "id": "bank_04_5",
+      "skill": "C#/.NET",
+      "levels": [
+        "1 năm",
+        "2 năm",
+        "Entry Level"
+      ],
+      "question": "Viết một assertion kiểm tra kết quả cộng hai số trong MSTest?",
+      "answer": "Ví dụ Assert.AreEqual(5, Add(2, 3)); thêm test giá trị âm và biên theo đặc tả.",
+      "createdAt": "2026-12-01",
+      "difficulty": "Nền tảng",
+      "source": "https://learn.microsoft.com/en-US/dotnet/core/testing/"
+    },
+    {
+      "id": "bank_04_6",
+      "skill": "C#/.NET",
+      "levels": [
+        "3 năm",
+        "4 năm",
+        "Intermediate"
+      ],
+      "question": "Kiểm thử API client async khi server trả lỗi ra sao?",
+      "answer": "Inject HttpClient với handler giả lập; trả response 4xx/5xx, timeout hoặc cancellation; assert kết quả/exception mong đợi và số request.",
+      "createdAt": "2026-12-01",
+      "difficulty": "Thực hành",
+      "source": "https://learn.microsoft.com/en-US/dotnet/core/testing/"
+    },
+    {
+      "id": "bank_04_7",
+      "skill": "C#/.NET",
+      "levels": [
+        "5 năm",
+        "6 năm",
+        "Trên 5 năm",
+        "Expert"
+      ],
+      "question": "Thiết kế framework automation .NET dễ bảo trì?",
+      "answer": "Tách test, page/client, fixture và cấu hình; kiểm soát vòng đời dependency, dữ liệu và async; tích hợp runner, báo cáo và CI, tránh singleton mutable khi chạy song song.",
+      "createdAt": "2026-12-01",
+      "difficulty": "Nâng cao",
+      "source": "https://learn.microsoft.com/en-US/dotnet/core/testing/"
+    },
+    {
+      "id": "bank_05_1",
+      "skill": "Web test",
+      "levels": [
+        "1 năm",
+        "2 năm",
+        "3 năm",
+        "4 năm",
+        "5 năm",
+        "6 năm",
+        "Trên 5 năm",
+        "Entry Level",
+        "Intermediate",
+        "Expert"
+      ],
+      "question": "Cookie, session và localStorage khác nhau thế nào?",
+      "answer": "Cookie có thể gửi kèm HTTP theo thuộc tính; session là trạng thái phiên do hệ thống quản lý; localStorage là dữ liệu phía trình duyệt theo origin. Kiểm tra vòng đời, quyền và không lưu bí mật sai chỗ.",
+      "createdAt": "2026-12-01",
+      "difficulty": "Kiến thức chung",
+      "source": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference"
+    },
+    {
+      "id": "bank_05_2",
+      "skill": "Web test",
+      "levels": [
+        "1 năm",
+        "2 năm",
+        "3 năm",
+        "4 năm",
+        "5 năm",
+        "6 năm",
+        "Trên 5 năm",
+        "Entry Level",
+        "Intermediate",
+        "Expert"
+      ],
+      "question": "Bạn kiểm tra form đăng ký những gì?",
+      "answer": "Ca hợp lệ, bắt buộc, biên độ dài, định dạng, trùng dữ liệu, thông báo và xác thực phía server; kiểm tra thao tác bàn phím và gửi lại.",
+      "createdAt": "2026-12-01",
+      "difficulty": "Kiến thức chung",
+      "source": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference"
+    },
+    {
+      "id": "bank_05_3",
+      "skill": "Web test",
+      "levels": [
+        "1 năm",
+        "2 năm",
+        "3 năm",
+        "4 năm",
+        "5 năm",
+        "6 năm",
+        "Trên 5 năm",
+        "Entry Level",
+        "Intermediate",
+        "Expert"
+      ],
+      "question": "Responsive và cross-browser test khác nhau?",
+      "answer": "Responsive kiểm tra bố cục ở các viewport; cross-browser kiểm hành vi trên engine/trình duyệt được hỗ trợ. Cần ma trận thiết bị theo đối tượng sử dụng.",
+      "createdAt": "2026-12-01",
+      "difficulty": "Kiến thức chung",
+      "source": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference"
+    },
+    {
+      "id": "bank_05_4",
+      "skill": "Web test",
+      "levels": [
+        "1 năm",
+        "2 năm",
+        "3 năm",
+        "4 năm",
+        "5 năm",
+        "6 năm",
+        "Trên 5 năm",
+        "Entry Level",
+        "Intermediate",
+        "Expert"
+      ],
+      "question": "HTTP cache có thể ảnh hưởng kiểm thử thế nào?",
+      "answer": "Phản hồi cũ hoặc service worker có thể che thay đổi mới. So sánh cache nóng/lạnh, header và phiên bản tài nguyên để phân biệt lỗi.",
+      "createdAt": "2026-12-01",
+      "difficulty": "Kiến thức chung",
+      "source": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference"
+    },
+    {
+      "id": "bank_05_5",
+      "skill": "Web test",
+      "levels": [
+        "1 năm",
+        "2 năm",
+        "Entry Level"
+      ],
+      "question": "Bạn kiểm thử link và điều hướng cơ bản thế nào?",
+      "answer": "Kiểm tra đích, redirect, back/forward, refresh, link hỏng và trạng thái loading/lỗi ở các luồng quan trọng.",
+      "createdAt": "2026-12-01",
+      "difficulty": "Nền tảng",
+      "source": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference"
+    },
+    {
+      "id": "bank_05_6",
+      "skill": "Web test",
+      "levels": [
+        "3 năm",
+        "4 năm",
+        "Intermediate"
+      ],
+      "question": "Trang chỉ lỗi trên Safari, bạn điều tra ra sao?",
+      "answer": "Ghi OS/browser/version và viewport, tái hiện trên môi trường phù hợp, so sánh console/network/CSS hỗ trợ, tạo testcase tối giản và retest.",
+      "createdAt": "2026-12-01",
+      "difficulty": "Thực hành",
+      "source": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference"
+    },
+    {
+      "id": "bank_05_7",
+      "skill": "Web test",
+      "levels": [
+        "5 năm",
+        "6 năm",
+        "Trên 5 năm",
+        "Expert"
+      ],
+      "question": "Lập chiến lược web regression khi sản phẩm nhiều trình duyệt?",
+      "answer": "Chọn ma trận theo dữ liệu sử dụng và rủi ro, kiểm API/component sâu, E2E ít nhưng quan trọng; theo dõi accessibility, cache, mạng chậm và phân loại lỗi môi trường.",
+      "createdAt": "2026-12-01",
+      "difficulty": "Nâng cao",
+      "source": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference"
+    },
+    {
+      "id": "bank_06_1",
+      "skill": "Automation test",
+      "levels": [
+        "1 năm",
+        "2 năm",
+        "3 năm",
+        "4 năm",
+        "5 năm",
+        "6 năm",
+        "Trên 5 năm",
+        "Entry Level",
+        "Intermediate",
+        "Expert"
+      ],
+      "question": "Test nào đáng tự động hóa?",
+      "answer": "Ca lặp lại, ổn định, rủi ro cao, có oracle rõ và dữ liệu kiểm soát được. Tránh tự động hóa chỉ vì có thể; tính chi phí bảo trì.",
+      "createdAt": "2026-12-01",
+      "difficulty": "Kiến thức chung",
+      "source": "https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/"
+    },
+    {
+      "id": "bank_06_2",
+      "skill": "Automation test",
+      "levels": [
+        "1 năm",
+        "2 năm",
+        "3 năm",
+        "4 năm",
+        "5 năm",
+        "6 năm",
+        "Trên 5 năm",
+        "Entry Level",
+        "Intermediate",
+        "Expert"
+      ],
+      "question": "Flaky test là gì?",
+      "answer": "Test pass/fail không nhất quán trong cùng điều kiện kỳ vọng. Điều tra timing, shared state, network, data và log; sửa nguyên nhân thay vì chỉ tăng retry.",
+      "createdAt": "2026-12-01",
+      "difficulty": "Kiến thức chung",
+      "source": "https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/"
+    },
+    {
+      "id": "bank_06_3",
+      "skill": "Automation test",
+      "levels": [
+        "1 năm",
+        "2 năm",
+        "3 năm",
+        "4 năm",
+        "5 năm",
+        "6 năm",
+        "Trên 5 năm",
+        "Entry Level",
+        "Intermediate",
+        "Expert"
+      ],
+      "question": "Test pyramid là gì?",
+      "answer": "Mô hình ưu tiên nhiều test nhỏ và nhanh, ít test end-to-end tốn kém hơn. Tỷ lệ không cố định; phụ thuộc kiến trúc và rủi ro.",
+      "createdAt": "2026-12-01",
+      "difficulty": "Kiến thức chung",
+      "source": "https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/"
+    },
+    {
+      "id": "bank_06_4",
+      "skill": "Automation test",
+      "levels": [
+        "1 năm",
+        "2 năm",
+        "3 năm",
+        "4 năm",
+        "5 năm",
+        "6 năm",
+        "Trên 5 năm",
+        "Entry Level",
+        "Intermediate",
+        "Expert"
+      ],
+      "question": "Assertion tốt cần gì?",
+      "answer": "Kiểm kết quả nghiệp vụ cụ thể, thông báo lỗi rõ, không chỉ kiểm không có exception. Tránh assertion quá rộng làm che lỗi.",
+      "createdAt": "2026-12-01",
+      "difficulty": "Kiến thức chung",
+      "source": "https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/"
+    },
+    {
+      "id": "bank_06_5",
+      "skill": "Automation test",
+      "levels": [
+        "1 năm",
+        "2 năm",
+        "Entry Level"
+      ],
+      "question": "Automate luồng login đầu tiên ra sao?",
+      "answer": "Chuẩn bị tài khoản thử, mở trang, nhập thông tin, submit và assert trạng thái đăng nhập; thêm ca sai mật khẩu, dọn dữ liệu và không hard-code bí mật.",
+      "createdAt": "2026-12-01",
+      "difficulty": "Nền tảng",
+      "source": "https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/"
+    },
+    {
+      "id": "bank_06_6",
+      "skill": "Automation test",
+      "levels": [
+        "3 năm",
+        "4 năm",
+        "Intermediate"
+      ],
+      "question": "Chạy song song làm test fail ngẫu nhiên, xử lý thế nào?",
+      "answer": "Tách tài khoản và dữ liệu, tránh shared mutable state, reset fixture, quan sát worker/trace; xác nhận lại bằng chạy lặp với nhiều worker.",
+      "createdAt": "2026-12-01",
+      "difficulty": "Thực hành",
+      "source": "https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/"
+    },
+    {
+      "id": "bank_06_7",
+      "skill": "Automation test",
+      "levels": [
+        "5 năm",
+        "6 năm",
+        "Trên 5 năm",
+        "Expert"
+      ],
+      "question": "Đo hiệu quả automation bằng chỉ số nào?",
+      "answer": "Theo dõi rủi ro được bao phủ, thời gian phản hồi, tỷ lệ flaky, chi phí bảo trì và lỗi thoát ra production; số lượng script đơn thuần không đủ.",
+      "createdAt": "2026-12-01",
+      "difficulty": "Nâng cao",
+      "source": "https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/"
+    },
+    {
+      "id": "bank_07_1",
+      "skill": "Selenium",
+      "levels": [
+        "1 năm",
+        "2 năm",
+        "3 năm",
+        "4 năm",
+        "5 năm",
+        "6 năm",
+        "Trên 5 năm",
+        "Entry Level",
+        "Intermediate",
+        "Expert"
+      ],
+      "question": "WebDriver là gì?",
+      "answer": "Giao diện điều khiển trình duyệt từ mã test qua driver/implementation tương ứng. Dùng để điều hướng, tương tác và xác minh DOM.",
+      "createdAt": "2026-12-01",
+      "difficulty": "Kiến thức chung",
+      "source": "https://www.selenium.dev/documentation/webdriver/waits/"
+    },
+    {
+      "id": "bank_07_2",
+      "skill": "Selenium",
+      "levels": [
+        "1 năm",
+        "2 năm",
+        "3 năm",
+        "4 năm",
+        "5 năm",
+        "6 năm",
+        "Trên 5 năm",
+        "Entry Level",
+        "Intermediate",
+        "Expert"
+      ],
+      "question": "Explicit wait khác implicit wait?",
+      "answer": "Explicit wait chờ điều kiện cụ thể; implicit wait áp dụng tìm phần tử. Không trộn tùy tiện vì thời gian chờ có thể khó dự đoán.",
+      "createdAt": "2026-12-01",
+      "difficulty": "Kiến thức chung",
+      "source": "https://www.selenium.dev/documentation/webdriver/waits/"
+    },
+    {
+      "id": "bank_07_3",
+      "skill": "Selenium",
+      "levels": [
+        "1 năm",
+        "2 năm",
+        "3 năm",
+        "4 năm",
+        "5 năm",
+        "6 năm",
+        "Trên 5 năm",
+        "Entry Level",
+        "Intermediate",
+        "Expert"
+      ],
+      "question": "StaleElementReferenceException xảy ra khi nào?",
+      "answer": "Tham chiếu phần tử không còn gắn với DOM hiện tại, thường sau re-render hoặc điều hướng. Tìm lại phần tử và chờ trạng thái phù hợp.",
+      "createdAt": "2026-12-01",
+      "difficulty": "Kiến thức chung",
+      "source": "https://www.selenium.dev/documentation/webdriver/waits/"
+    },
+    {
+      "id": "bank_07_4",
+      "skill": "Selenium",
+      "levels": [
+        "1 năm",
+        "2 năm",
+        "3 năm",
+        "4 năm",
+        "5 năm",
+        "6 năm",
+        "Trên 5 năm",
+        "Entry Level",
+        "Intermediate",
+        "Expert"
+      ],
+      "question": "Page Object Model mang lợi ích gì?",
+      "answer": "Gom locator và thao tác trang vào lớp/tầng riêng để giảm lặp và giảm ảnh hưởng khi UI đổi; assertion nghiệp vụ thường nằm ở test.",
+      "createdAt": "2026-12-01",
+      "difficulty": "Kiến thức chung",
+      "source": "https://www.selenium.dev/documentation/webdriver/waits/"
+    },
+    {
+      "id": "bank_07_5",
+      "skill": "Selenium",
+      "levels": [
+        "1 năm",
+        "2 năm",
+        "Entry Level"
+      ],
+      "question": "Chọn locator ổn định như thế nào?",
+      "answer": "Ưu tiên ID/thuộc tính test hoặc semantic selector ổn định, tránh XPath tuyệt đối và cấu trúc DOM dễ đổi; kiểm tra duy nhất trong phạm vi.",
+      "createdAt": "2026-12-01",
+      "difficulty": "Nền tảng",
+      "source": "https://www.selenium.dev/documentation/webdriver/waits/"
+    },
+    {
+      "id": "bank_07_6",
+      "skill": "Selenium",
+      "levels": [
+        "3 năm",
+        "4 năm",
+        "Intermediate"
+      ],
+      "question": "Xử lý dynamic dropdown và iframe?",
+      "answer": "Chờ danh sách sẵn sàng, chọn theo dữ liệu; với iframe switch vào đúng frame, tương tác, rồi trở về default content; tránh sleep cố định.",
+      "createdAt": "2026-12-01",
+      "difficulty": "Thực hành",
+      "source": "https://www.selenium.dev/documentation/webdriver/waits/"
+    },
+    {
+      "id": "bank_07_7",
+      "skill": "Selenium",
+      "levels": [
+        "5 năm",
+        "6 năm",
+        "Trên 5 năm",
+        "Expert"
+      ],
+      "question": "Thiết kế Selenium Grid chạy song song?",
+      "answer": "Phân phiên browser độc lập, cấu hình capability rõ, dữ liệu riêng, giới hạn concurrency theo tài nguyên; thu log/screenshot và phân loại lỗi Grid với lỗi ứng dụng.",
+      "createdAt": "2026-12-01",
+      "difficulty": "Nâng cao",
+      "source": "https://www.selenium.dev/documentation/webdriver/waits/"
+    },
+    {
+      "id": "bank_08_1",
+      "skill": "Playwright",
+      "levels": [
+        "1 năm",
+        "2 năm",
+        "3 năm",
+        "4 năm",
+        "5 năm",
+        "6 năm",
+        "Trên 5 năm",
+        "Entry Level",
+        "Intermediate",
+        "Expert"
+      ],
+      "question": "Locator khác ElementHandle thế nào?",
+      "answer": "Locator tìm lại phần tử tại thời điểm thao tác và kết hợp cơ chế chờ; ElementHandle đại diện một node cụ thể. Ưu tiên Locator cho test UI.",
+      "createdAt": "2026-12-01",
+      "difficulty": "Kiến thức chung",
+      "source": "https://playwright.dev/docs/best-practices"
+    },
+    {
+      "id": "bank_08_2",
+      "skill": "Playwright",
+      "levels": [
+        "1 năm",
+        "2 năm",
+        "3 năm",
+        "4 năm",
+        "5 năm",
+        "6 năm",
+        "Trên 5 năm",
+        "Entry Level",
+        "Intermediate",
+        "Expert"
+      ],
+      "question": "Auto-wait và web-first assertion có ích gì?",
+      "answer": "Playwright chờ điều kiện tương tác phù hợp và assertion như toBeVisible có thể thử lại đến timeout. Không dùng waitForTimeout để che lỗi đồng bộ.",
+      "createdAt": "2026-12-01",
+      "difficulty": "Kiến thức chung",
+      "source": "https://playwright.dev/docs/best-practices"
+    },
+    {
+      "id": "bank_08_3",
+      "skill": "Playwright",
+      "levels": [
+        "1 năm",
+        "2 năm",
+        "3 năm",
+        "4 năm",
+        "5 năm",
+        "6 năm",
+        "Trên 5 năm",
+        "Entry Level",
+        "Intermediate",
+        "Expert"
+      ],
+      "question": "Browser, browser context và page là gì?",
+      "answer": "Browser là tiến trình/phiên browser; context cô lập cookie/storage; page là tab. Test isolation thường dựa trên context riêng.",
+      "createdAt": "2026-12-01",
+      "difficulty": "Kiến thức chung",
+      "source": "https://playwright.dev/docs/best-practices"
+    },
+    {
+      "id": "bank_08_4",
+      "skill": "Playwright",
+      "levels": [
+        "1 năm",
+        "2 năm",
+        "3 năm",
+        "4 năm",
+        "5 năm",
+        "6 năm",
+        "Trên 5 năm",
+        "Entry Level",
+        "Intermediate",
+        "Expert"
+      ],
+      "question": "Fixture dùng để làm gì?",
+      "answer": "Quản lý setup/teardown và dependency của test, ví dụ page, API client hoặc dữ liệu; chọn scope phù hợp, tránh state dùng chung.",
+      "createdAt": "2026-12-01",
+      "difficulty": "Kiến thức chung",
+      "source": "https://playwright.dev/docs/best-practices"
+    },
+    {
+      "id": "bank_08_5",
+      "skill": "Playwright",
+      "levels": [
+        "1 năm",
+        "2 năm",
+        "Entry Level"
+      ],
+      "question": "Viết test kiểm tra tiêu đề trang?",
+      "answer": "Ví dụ await page.goto('/'); await expect(page.getByRole('heading', {name:'Home'})).toBeVisible(); dùng baseURL theo cấu hình.",
+      "createdAt": "2026-12-01",
+      "difficulty": "Nền tảng",
+      "source": "https://playwright.dev/docs/best-practices"
+    },
+    {
+      "id": "bank_08_6",
+      "skill": "Playwright",
+      "levels": [
+        "3 năm",
+        "4 năm",
+        "Intermediate"
+      ],
+      "question": "Test lỗi trên CI nhưng pass local, điều tra thế nào?",
+      "answer": "Xem trace, console, network, screenshot và môi trường; kiểm tra dữ liệu, viewport, timeout và parallel; tái hiện có kiểm soát trước khi sửa.",
+      "createdAt": "2026-12-01",
+      "difficulty": "Thực hành",
+      "source": "https://playwright.dev/docs/best-practices"
+    },
+    {
+      "id": "bank_08_7",
+      "skill": "Playwright",
+      "levels": [
+        "5 năm",
+        "6 năm",
+        "Trên 5 năm",
+        "Expert"
+      ],
+      "question": "Thiết kế framework Playwright cho nhiều nhóm sản phẩm?",
+      "answer": "Tách fixture, page/component object, API client, test data và project config; phân suite theo rủi ro, sharding và artifact; quản lý auth state an toàn, không chia sẻ dữ liệu ghi giữa worker.",
+      "createdAt": "2026-12-01",
+      "difficulty": "Nâng cao",
+      "source": "https://playwright.dev/docs/best-practices"
+    },
+    {
+      "id": "bank_09_1",
+      "skill": "Cypress",
+      "levels": [
+        "1 năm",
+        "2 năm",
+        "3 năm",
+        "4 năm",
+        "5 năm",
+        "6 năm",
+        "Trên 5 năm",
+        "Entry Level",
+        "Intermediate",
+        "Expert"
+      ],
+      "question": "Cypress command có phải Promise thông thường không?",
+      "answer": "Không. Command được xếp hàng và runner thực thi theo mô hình của Cypress; dùng chain/then theo API thay vì tùy tiện await command.",
+      "createdAt": "2026-12-01",
+      "difficulty": "Kiến thức chung",
+      "source": "https://docs.cypress.io/app/core-concepts/retry-ability"
+    },
+    {
+      "id": "bank_09_2",
+      "skill": "Cypress",
+      "levels": [
+        "1 năm",
+        "2 năm",
+        "3 năm",
+        "4 năm",
+        "5 năm",
+        "6 năm",
+        "Trên 5 năm",
+        "Entry Level",
+        "Intermediate",
+        "Expert"
+      ],
+      "question": "Retry-ability khác test retry?",
+      "answer": "Query/assertion có thể được thử lại trong một lần test; test retry chạy lại cả test sau failure. Không nên dùng retry để thay thế sửa lỗi.",
+      "createdAt": "2026-12-01",
+      "difficulty": "Kiến thức chung",
+      "source": "https://docs.cypress.io/app/core-concepts/retry-ability"
+    },
+    {
+      "id": "bank_09_3",
+      "skill": "Cypress",
+      "levels": [
+        "1 năm",
+        "2 năm",
+        "3 năm",
+        "4 năm",
+        "5 năm",
+        "6 năm",
+        "Trên 5 năm",
+        "Entry Level",
+        "Intermediate",
+        "Expert"
+      ],
+      "question": "cy.intercept dùng làm gì?",
+      "answer": "Quan sát hoặc stub network trong test; có thể đặt alias và chờ request/response cụ thể, kiểm tra payload mà không chờ cứng.",
+      "createdAt": "2026-12-01",
+      "difficulty": "Kiến thức chung",
+      "source": "https://docs.cypress.io/app/core-concepts/retry-ability"
+    },
+    {
+      "id": "bank_09_4",
+      "skill": "Cypress",
+      "levels": [
+        "1 năm",
+        "2 năm",
+        "3 năm",
+        "4 năm",
+        "5 năm",
+        "6 năm",
+        "Trên 5 năm",
+        "Entry Level",
+        "Intermediate",
+        "Expert"
+      ],
+      "question": "Test isolation quan trọng vì sao?",
+      "answer": "Test phải độc lập về trạng thái, không phụ thuộc ca trước; chuẩn bị dữ liệu/phiên rõ ràng để có thể chạy riêng và chạy lại.",
+      "createdAt": "2026-12-01",
+      "difficulty": "Kiến thức chung",
+      "source": "https://docs.cypress.io/app/core-concepts/retry-ability"
+    },
+    {
+      "id": "bank_09_5",
+      "skill": "Cypress",
+      "levels": [
+        "1 năm",
+        "2 năm",
+        "Entry Level"
+      ],
+      "question": "Bạn viết ca kiểm tra nút hiển thị thế nào?",
+      "answer": "cy.get('[data-cy=submit]').should('be.visible').and('be.enabled'); dùng selector ổn định và assert kết quả nghiệp vụ sau click.",
+      "createdAt": "2026-12-01",
+      "difficulty": "Nền tảng",
+      "source": "https://docs.cypress.io/app/core-concepts/retry-ability"
+    },
+    {
+      "id": "bank_09_6",
+      "skill": "Cypress",
+      "levels": [
+        "3 năm",
+        "4 năm",
+        "Intermediate"
+      ],
+      "question": "Làm sao xử lý request chậm trong Cypress?",
+      "answer": "Đăng ký cy.intercept trước thao tác, chờ alias, xác minh response và UI; phân biệt API lỗi, thời gian chờ và vấn đề render.",
+      "createdAt": "2026-12-01",
+      "difficulty": "Thực hành",
+      "source": "https://docs.cypress.io/app/core-concepts/retry-ability"
+    },
+    {
+      "id": "bank_09_7",
+      "skill": "Cypress",
+      "levels": [
+        "5 năm",
+        "6 năm",
+        "Trên 5 năm",
+        "Expert"
+      ],
+      "question": "Cân bằng stub và test end-to-end thật?",
+      "answer": "Stub giúp kiểm trạng thái hiếm/lỗi ổn định; test thật xác minh hợp đồng và tích hợp. Phân tầng suite, duy trì một số luồng thật quan trọng để tránh mock che regression.",
+      "createdAt": "2026-12-01",
+      "difficulty": "Nâng cao",
+      "source": "https://docs.cypress.io/app/core-concepts/retry-ability"
+    },
+    {
+      "id": "bank_10_1",
+      "skill": "JMeter",
+      "levels": [
+        "1 năm",
+        "2 năm",
+        "3 năm",
+        "4 năm",
+        "5 năm",
+        "6 năm",
+        "Trên 5 năm",
+        "Entry Level",
+        "Intermediate",
+        "Expert"
+      ],
+      "question": "Thread Group, Sampler, Listener là gì?",
+      "answer": "Thread Group mô hình người dùng/luồng, Sampler tạo request, Listener ghi/hiển thị kết quả. Cấu hình dựa trên workload và hạn chế tài nguyên máy tạo tải.",
+      "createdAt": "2026-12-01",
+      "difficulty": "Kiến thức chung",
+      "source": "https://jmeter.apache.org/usermanual/best-practices.html"
+    },
+    {
+      "id": "bank_10_2",
+      "skill": "JMeter",
+      "levels": [
+        "1 năm",
+        "2 năm",
+        "3 năm",
+        "4 năm",
+        "5 năm",
+        "6 năm",
+        "Trên 5 năm",
+        "Entry Level",
+        "Intermediate",
+        "Expert"
+      ],
+      "question": "Ramp-up là gì?",
+      "answer": "Khoảng thời gian đưa các thread lên tải theo cấu hình. Chọn theo mục tiêu mô phỏng thay vì tăng tải tức thì ngoài kế hoạch.",
+      "createdAt": "2026-12-01",
+      "difficulty": "Kiến thức chung",
+      "source": "https://jmeter.apache.org/usermanual/best-practices.html"
+    },
+    {
+      "id": "bank_10_3",
+      "skill": "JMeter",
+      "levels": [
+        "1 năm",
+        "2 năm",
+        "3 năm",
+        "4 năm",
+        "5 năm",
+        "6 năm",
+        "Trên 5 năm",
+        "Entry Level",
+        "Intermediate",
+        "Expert"
+      ],
+      "question": "Correlation dùng làm gì?",
+      "answer": "Lấy dữ liệu động từ response trước, như ID phiên thử, rồi dùng cho request sau. Không hard-code giá trị hết hạn.",
+      "createdAt": "2026-12-01",
+      "difficulty": "Kiến thức chung",
+      "source": "https://jmeter.apache.org/usermanual/best-practices.html"
+    },
+    {
+      "id": "bank_10_4",
+      "skill": "JMeter",
+      "levels": [
+        "1 năm",
+        "2 năm",
+        "3 năm",
+        "4 năm",
+        "5 năm",
+        "6 năm",
+        "Trên 5 năm",
+        "Entry Level",
+        "Intermediate",
+        "Expert"
+      ],
+      "question": "Vì sao chạy tải bằng chế độ non-GUI?",
+      "answer": "Giảm overhead của giao diện và listener nặng, giúp máy tạo tải ổn định hơn. Dùng GUI để xây dựng/debug script, phân tích kết quả sau chạy.",
+      "createdAt": "2026-12-01",
+      "difficulty": "Kiến thức chung",
+      "source": "https://jmeter.apache.org/usermanual/best-practices.html"
+    },
+    {
+      "id": "bank_10_5",
+      "skill": "JMeter",
+      "levels": [
+        "1 năm",
+        "2 năm",
+        "Entry Level"
+      ],
+      "question": "Tạo bài test HTTP cơ bản thế nào?",
+      "answer": "Thêm Thread Group, HTTP Request, assertion và cấu hình host/dữ liệu test; thử một thread trước, sau đó tăng tải có kiểm soát trên môi trường cho phép.",
+      "createdAt": "2026-12-01",
+      "difficulty": "Nền tảng",
+      "source": "https://jmeter.apache.org/usermanual/best-practices.html"
+    },
+    {
+      "id": "bank_10_6",
+      "skill": "JMeter",
+      "levels": [
+        "3 năm",
+        "4 năm",
+        "Intermediate"
+      ],
+      "question": "Phân tích p95 cao nhưng throughput không tăng?",
+      "answer": "Đối chiếu error rate, CPU, DB pool, queue, network và tài nguyên load generator; kiểm tra workload có bị nghẽn và so sánh baseline.",
+      "createdAt": "2026-12-01",
+      "difficulty": "Thực hành",
+      "source": "https://jmeter.apache.org/usermanual/best-practices.html"
+    },
+    {
+      "id": "bank_10_7",
+      "skill": "JMeter",
+      "levels": [
+        "5 năm",
+        "6 năm",
+        "Trên 5 năm",
+        "Expert"
+      ],
+      "question": "Thiết kế bài test tải phân tán đáng tin cậy?",
+      "answer": "Đồng bộ cấu hình và dữ liệu giữa generator, đo overhead, xác định tổng tải thực tế, chuẩn hóa đồng hồ và thu metric server; chạy baseline trước và có tiêu chí dừng.",
+      "createdAt": "2026-12-01",
+      "difficulty": "Nâng cao",
+      "source": "https://jmeter.apache.org/usermanual/best-practices.html"
+    },
+    {
+      "id": "bank_11_1",
+      "skill": "Performance test",
+      "levels": [
+        "1 năm",
+        "2 năm",
+        "3 năm",
+        "4 năm",
+        "5 năm",
+        "6 năm",
+        "Trên 5 năm",
+        "Entry Level",
+        "Intermediate",
+        "Expert"
+      ],
+      "question": "Load, stress, spike, soak test khác nhau?",
+      "answer": "Load kiểm tải dự kiến; stress vượt ngưỡng để hiểu giới hạn; spike tăng đột ngột; soak giữ tải dài để tìm suy giảm. Chỉ chạy trên hệ thống được phép.",
+      "createdAt": "2026-12-01",
+      "difficulty": "Kiến thức chung",
+      "source": "https://grafana.com/docs/k6/latest/using-k6/thresholds/"
+    },
+    {
+      "id": "bank_11_2",
+      "skill": "Performance test",
+      "levels": [
+        "1 năm",
+        "2 năm",
+        "3 năm",
+        "4 năm",
+        "5 năm",
+        "6 năm",
+        "Trên 5 năm",
+        "Entry Level",
+        "Intermediate",
+        "Expert"
+      ],
+      "question": "Latency p95 có nghĩa gì?",
+      "answer": "Khoảng 95% mẫu đo có latency không vượt giá trị p95. Không đồng nghĩa 95% người dùng luôn có trải nghiệm tốt.",
+      "createdAt": "2026-12-01",
+      "difficulty": "Kiến thức chung",
+      "source": "https://grafana.com/docs/k6/latest/using-k6/thresholds/"
+    },
+    {
+      "id": "bank_11_3",
+      "skill": "Performance test",
+      "levels": [
+        "1 năm",
+        "2 năm",
+        "3 năm",
+        "4 năm",
+        "5 năm",
+        "6 năm",
+        "Trên 5 năm",
+        "Entry Level",
+        "Intermediate",
+        "Expert"
+      ],
+      "question": "Throughput và concurrency khác gì?",
+      "answer": "Throughput là lượng công việc mỗi đơn vị thời gian; concurrency là số tác vụ đang đồng thời hoạt động. Hai chỉ số liên hệ với thời gian xử lý và mô hình tải.",
+      "createdAt": "2026-12-01",
+      "difficulty": "Kiến thức chung",
+      "source": "https://grafana.com/docs/k6/latest/using-k6/thresholds/"
+    },
+    {
+      "id": "bank_11_4",
+      "skill": "Performance test",
+      "levels": [
+        "1 năm",
+        "2 năm",
+        "3 năm",
+        "4 năm",
+        "5 năm",
+        "6 năm",
+        "Trên 5 năm",
+        "Entry Level",
+        "Intermediate",
+        "Expert"
+      ],
+      "question": "SLA/SLO khác tiêu chí pass test thế nào?",
+      "answer": "SLA là cam kết dịch vụ, SLO là mục tiêu đo được, tiêu chí test là điều kiện đánh giá cụ thể cho workload/môi trường đã định. Cần thống nhất trước.",
+      "createdAt": "2026-12-01",
+      "difficulty": "Kiến thức chung",
+      "source": "https://grafana.com/docs/k6/latest/using-k6/thresholds/"
+    },
+    {
+      "id": "bank_11_5",
+      "skill": "Performance test",
+      "levels": [
+        "1 năm",
+        "2 năm",
+        "Entry Level"
+      ],
+      "question": "Bạn chuẩn bị baseline performance ra sao?",
+      "answer": "Chọn luồng, dữ liệu, môi trường, mức tải ổn định; đo latency, throughput, lỗi và tài nguyên; lưu cấu hình để lặp lại.",
+      "createdAt": "2026-12-01",
+      "difficulty": "Nền tảng",
+      "source": "https://grafana.com/docs/k6/latest/using-k6/thresholds/"
+    },
+    {
+      "id": "bank_11_6",
+      "skill": "Performance test",
+      "levels": [
+        "3 năm",
+        "4 năm",
+        "Intermediate"
+      ],
+      "question": "Làm sao tìm bottleneck khi p99 tăng?",
+      "answer": "Đối chiếu timeline với CPU, GC, DB, queue và downstream; thay đổi một biến mỗi lần, giữ workload tương đương; xác nhận bằng thử nghiệm lại.",
+      "createdAt": "2026-12-01",
+      "difficulty": "Thực hành",
+      "source": "https://grafana.com/docs/k6/latest/using-k6/thresholds/"
+    },
+    {
+      "id": "bank_11_7",
+      "skill": "Performance test",
+      "levels": [
+        "5 năm",
+        "6 năm",
+        "Trên 5 năm",
+        "Expert"
+      ],
+      "question": "Xây performance gate cho CI thế nào?",
+      "answer": "Dùng workload nhỏ, môi trường tương đối ổn định, threshold theo baseline và SLO; chạy tải lớn ở pipeline riêng, theo dõi xu hướng và tránh kết luận từ một lần nhiễu.",
+      "createdAt": "2026-12-01",
+      "difficulty": "Nâng cao",
+      "source": "https://grafana.com/docs/k6/latest/using-k6/thresholds/"
+    },
+    {
+      "id": "bank_12_1",
+      "skill": "Postman",
+      "levels": [
+        "1 năm",
+        "2 năm",
+        "3 năm",
+        "4 năm",
+        "5 năm",
+        "6 năm",
+        "Trên 5 năm",
+        "Entry Level",
+        "Intermediate",
+        "Expert"
+      ],
+      "question": "Collection, environment và variable là gì?",
+      "answer": "Collection nhóm request; environment giữ cấu hình theo môi trường; variable tái sử dụng giá trị. Không đưa token thật vào collection chia sẻ.",
+      "createdAt": "2026-12-01",
+      "difficulty": "Kiến thức chung",
+      "source": "https://learning.postman.com/docs/tests-and-scripts/write-scripts/test-scripts"
+    },
+    {
+      "id": "bank_12_2",
+      "skill": "Postman",
+      "levels": [
+        "1 năm",
+        "2 năm",
+        "3 năm",
+        "4 năm",
+        "5 năm",
+        "6 năm",
+        "Trên 5 năm",
+        "Entry Level",
+        "Intermediate",
+        "Expert"
+      ],
+      "question": "Pre-request và post-response script khác nhau?",
+      "answer": "Pre-request chạy trước gửi request để chuẩn bị dữ liệu; post-response chạy sau response để assertion hoặc lấy giá trị cần thiết.",
+      "createdAt": "2026-12-01",
+      "difficulty": "Kiến thức chung",
+      "source": "https://learning.postman.com/docs/tests-and-scripts/write-scripts/test-scripts"
+    },
+    {
+      "id": "bank_12_3",
+      "skill": "Postman",
+      "levels": [
+        "1 năm",
+        "2 năm",
+        "3 năm",
+        "4 năm",
+        "5 năm",
+        "6 năm",
+        "Trên 5 năm",
+        "Entry Level",
+        "Intermediate",
+        "Expert"
+      ],
+      "question": "Kiểm tra status và body trong Postman thế nào?",
+      "answer": "Ví dụ pm.test('status 200',()=>pm.response.to.have.status(200)); thêm assertion cho trường JSON và ý nghĩa nghiệp vụ, không chỉ status.",
+      "createdAt": "2026-12-01",
+      "difficulty": "Kiến thức chung",
+      "source": "https://learning.postman.com/docs/tests-and-scripts/write-scripts/test-scripts"
+    },
+    {
+      "id": "bank_12_4",
+      "skill": "Postman",
+      "levels": [
+        "1 năm",
+        "2 năm",
+        "3 năm",
+        "4 năm",
+        "5 năm",
+        "6 năm",
+        "Trên 5 năm",
+        "Entry Level",
+        "Intermediate",
+        "Expert"
+      ],
+      "question": "Data-driven collection run có ích gì?",
+      "answer": "Chạy cùng chuỗi request với các dòng dữ liệu khác nhau để bao phủ ca hợp lệ, không hợp lệ và biên; tách dữ liệu khỏi script.",
+      "createdAt": "2026-12-01",
+      "difficulty": "Kiến thức chung",
+      "source": "https://learning.postman.com/docs/tests-and-scripts/write-scripts/test-scripts"
+    },
+    {
+      "id": "bank_12_5",
+      "skill": "Postman",
+      "levels": [
+        "1 năm",
+        "2 năm",
+        "Entry Level"
+      ],
+      "question": "Thiết lập request GET đầu tiên ra sao?",
+      "answer": "Chọn GET, URL thử, header cần thiết, gửi request và xem status/body; lưu collection và thêm assertion đơn giản.",
+      "createdAt": "2026-12-01",
+      "difficulty": "Nền tảng",
+      "source": "https://learning.postman.com/docs/tests-and-scripts/write-scripts/test-scripts"
+    },
+    {
+      "id": "bank_12_6",
+      "skill": "Postman",
+      "levels": [
+        "3 năm",
+        "4 năm",
+        "Intermediate"
+      ],
+      "question": "Chain API tạo rồi đọc tài nguyên ra sao?",
+      "answer": "Sau POST assert ID và lưu variable phạm vi phù hợp; GET dùng ID; kiểm dữ liệu trả về và dọn tài nguyên sau chạy.",
+      "createdAt": "2026-12-01",
+      "difficulty": "Thực hành",
+      "source": "https://learning.postman.com/docs/tests-and-scripts/write-scripts/test-scripts"
+    },
+    {
+      "id": "bank_12_7",
+      "skill": "Postman",
+      "levels": [
+        "5 năm",
+        "6 năm",
+        "Trên 5 năm",
+        "Expert"
+      ],
+      "question": "Quản lý collection cho CI nhiều môi trường?",
+      "answer": "Phiên bản hóa collection, inject environment/secrets từ CI, chạy runner phù hợp, xuất báo cáo; cô lập dữ liệu và không chia sẻ token mutable giữa job.",
+      "createdAt": "2026-12-01",
+      "difficulty": "Nâng cao",
+      "source": "https://learning.postman.com/docs/tests-and-scripts/write-scripts/test-scripts"
+    },
+    {
+      "id": "bank_13_1",
+      "skill": "API test",
+      "levels": [
+        "1 năm",
+        "2 năm",
+        "3 năm",
+        "4 năm",
+        "5 năm",
+        "6 năm",
+        "Trên 5 năm",
+        "Entry Level",
+        "Intermediate",
+        "Expert"
+      ],
+      "question": "GET, POST, PUT, PATCH, DELETE khác nhau?",
+      "answer": "GET đọc tài nguyên; POST xử lý/tạo theo API; PUT thay thế biểu diễn mục tiêu; PATCH áp dụng thay đổi một phần; DELETE yêu cầu xóa. Dựa hợp đồng thực tế để test.",
+      "createdAt": "2026-12-01",
+      "difficulty": "Kiến thức chung",
+      "source": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference"
+    },
+    {
+      "id": "bank_13_2",
+      "skill": "API test",
+      "levels": [
+        "1 năm",
+        "2 năm",
+        "3 năm",
+        "4 năm",
+        "5 năm",
+        "6 năm",
+        "Trên 5 năm",
+        "Entry Level",
+        "Intermediate",
+        "Expert"
+      ],
+      "question": "401 và 403 khác nhau?",
+      "answer": "401 biểu thị thiếu/xác thực không hợp lệ; 403 là server từ chối quyền. Kiểm tra theo cơ chế auth và hợp đồng API.",
+      "createdAt": "2026-12-01",
+      "difficulty": "Kiến thức chung",
+      "source": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference"
+    },
+    {
+      "id": "bank_13_3",
+      "skill": "API test",
+      "levels": [
+        "1 năm",
+        "2 năm",
+        "3 năm",
+        "4 năm",
+        "5 năm",
+        "6 năm",
+        "Trên 5 năm",
+        "Entry Level",
+        "Intermediate",
+        "Expert"
+      ],
+      "question": "Idempotency là gì?",
+      "answer": "Lặp lại cùng thao tác có tác động dự kiến lên trạng thái server tương đương thực hiện một lần. Response có thể khác; test retry và duplicate theo hợp đồng.",
+      "createdAt": "2026-12-01",
+      "difficulty": "Kiến thức chung",
+      "source": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference"
+    },
+    {
+      "id": "bank_13_4",
+      "skill": "API test",
+      "levels": [
+        "1 năm",
+        "2 năm",
+        "3 năm",
+        "4 năm",
+        "5 năm",
+        "6 năm",
+        "Trên 5 năm",
+        "Entry Level",
+        "Intermediate",
+        "Expert"
+      ],
+      "question": "Contract test khác integration test?",
+      "answer": "Contract test kiểm kỳ vọng giữa consumer/provider về giao diện; integration test kiểm thành phần phối hợp thực tế. Cả hai có phạm vi khác nhau.",
+      "createdAt": "2026-12-01",
+      "difficulty": "Kiến thức chung",
+      "source": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference"
+    },
+    {
+      "id": "bank_13_5",
+      "skill": "API test",
+      "levels": [
+        "1 năm",
+        "2 năm",
+        "Entry Level"
+      ],
+      "question": "Thiết kế test cho POST tạo người dùng?",
+      "answer": "Kiểm trường hợp hợp lệ, thiếu trường, sai kiểu, biên, trùng và quyền; assert response, dữ liệu lưu và không tạo bản ghi khi thất bại.",
+      "createdAt": "2026-12-01",
+      "difficulty": "Nền tảng",
+      "source": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference"
+    },
+    {
+      "id": "bank_13_6",
+      "skill": "API test",
+      "levels": [
+        "3 năm",
+        "4 năm",
+        "Intermediate"
+      ],
+      "question": "API trả 200 nhưng nghiệp vụ sai, bạn làm gì?",
+      "answer": "Kiểm schema và giá trị nghiệp vụ, đối chiếu dữ liệu độc lập, log correlation ID và side effect; báo lỗi với expected/actual cụ thể.",
+      "createdAt": "2026-12-01",
+      "difficulty": "Thực hành",
+      "source": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference"
+    },
+    {
+      "id": "bank_13_7",
+      "skill": "API test",
+      "levels": [
+        "5 năm",
+        "6 năm",
+        "Trên 5 năm",
+        "Expert"
+      ],
+      "question": "Kiểm thử API trong kiến trúc bất đồng bộ?",
+      "answer": "Xác minh trạng thái chấp nhận, polling/event và eventual consistency có timeout; test duplicate, thứ tự, retry và failure recovery trên dữ liệu riêng.",
+      "createdAt": "2026-12-01",
+      "difficulty": "Nâng cao",
+      "source": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference"
+    },
+    {
+      "id": "bank_14_1",
+      "skill": "Agile/Scrum",
+      "levels": [
+        "1 năm",
+        "2 năm",
+        "3 năm",
+        "4 năm",
+        "5 năm",
+        "6 năm",
+        "Trên 5 năm",
+        "Entry Level",
+        "Intermediate",
+        "Expert"
+      ],
+      "question": "Scrum có những accountability nào?",
+      "answer": "Product Owner, Scrum Master và Developers trong Scrum Team. QA có thể là thành viên Developers; không phải vai trò Scrum riêng bắt buộc.",
+      "createdAt": "2026-12-01",
+      "difficulty": "Kiến thức chung",
+      "source": "https://scrumguides.org/scrum-guide"
+    },
+    {
+      "id": "bank_14_2",
+      "skill": "Agile/Scrum",
+      "levels": [
+        "1 năm",
+        "2 năm",
+        "3 năm",
+        "4 năm",
+        "5 năm",
+        "6 năm",
+        "Trên 5 năm",
+        "Entry Level",
+        "Intermediate",
+        "Expert"
+      ],
+      "question": "Definition of Done khác acceptance criteria?",
+      "answer": "DoD mô tả tiêu chuẩn chất lượng của Increment; acceptance criteria mô tả điều kiện chấp nhận cụ thể của một item. Hai thứ bổ sung nhau.",
+      "createdAt": "2026-12-01",
+      "difficulty": "Kiến thức chung",
+      "source": "https://scrumguides.org/scrum-guide"
+    },
+    {
+      "id": "bank_14_3",
+      "skill": "Agile/Scrum",
+      "levels": [
+        "1 năm",
+        "2 năm",
+        "3 năm",
+        "4 năm",
+        "5 năm",
+        "6 năm",
+        "Trên 5 năm",
+        "Entry Level",
+        "Intermediate",
+        "Expert"
+      ],
+      "question": "Sprint Review khác Retrospective?",
+      "answer": "Review kiểm tra kết quả sản phẩm cùng stakeholder và điều chỉnh hướng; Retro cải thiện cách làm việc của team.",
+      "createdAt": "2026-12-01",
+      "difficulty": "Kiến thức chung",
+      "source": "https://scrumguides.org/scrum-guide"
+    },
+    {
+      "id": "bank_14_4",
+      "skill": "Agile/Scrum",
+      "levels": [
+        "1 năm",
+        "2 năm",
+        "3 năm",
+        "4 năm",
+        "5 năm",
+        "6 năm",
+        "Trên 5 năm",
+        "Entry Level",
+        "Intermediate",
+        "Expert"
+      ],
+      "question": "QA shift-left là gì?",
+      "answer": "Tham gia sớm vào refinement, ví dụ nghiệp vụ, khả năng test và rủi ro trước khi code hoàn tất; không chỉ test cuối sprint.",
+      "createdAt": "2026-12-01",
+      "difficulty": "Kiến thức chung",
+      "source": "https://scrumguides.org/scrum-guide"
+    },
+    {
+      "id": "bank_14_5",
+      "skill": "Agile/Scrum",
+      "levels": [
+        "1 năm",
+        "2 năm",
+        "Entry Level"
+      ],
+      "question": "Bạn góp gì trong refinement?",
+      "answer": "Làm rõ quy tắc, trường hợp biên, dữ liệu, điều kiện chấp nhận và dependency; đề xuất ví dụ kiểm thử để team thống nhất.",
+      "createdAt": "2026-12-01",
+      "difficulty": "Nền tảng",
+      "source": "https://scrumguides.org/scrum-guide"
+    },
+    {
+      "id": "bank_14_6",
+      "skill": "Agile/Scrum",
+      "levels": [
+        "3 năm",
+        "4 năm",
+        "Intermediate"
+      ],
+      "question": "Story chưa test xong cuối sprint, xử lý thế nào?",
+      "answer": "Minh bạch trạng thái và rủi ro, không đánh dấu Done nếu chưa đạt DoD; trao đổi với PO/team để điều chỉnh backlog và kế hoạch.",
+      "createdAt": "2026-12-01",
+      "difficulty": "Thực hành",
+      "source": "https://scrumguides.org/scrum-guide"
+    },
+    {
+      "id": "bank_14_7",
+      "skill": "Agile/Scrum",
+      "levels": [
+        "5 năm",
+        "6 năm",
+        "Trên 5 năm",
+        "Expert"
+      ],
+      "question": "Làm sao cải thiện chất lượng khi nhiều team cùng release?",
+      "answer": "Thống nhất tiêu chí tích hợp và DoD phù hợp, contract test, môi trường/dữ liệu ổn định, phản hồi sớm và chỉ số chất lượng; dùng retro để sửa điểm nghẽn.",
+      "createdAt": "2026-12-01",
+      "difficulty": "Nâng cao",
+      "source": "https://scrumguides.org/scrum-guide"
+    },
+    {
+      "id": "bank_15_1",
+      "skill": "Test case/Test plan",
+      "levels": [
+        "1 năm",
+        "2 năm",
+        "3 năm",
+        "4 năm",
+        "5 năm",
+        "6 năm",
+        "Trên 5 năm",
+        "Entry Level",
+        "Intermediate",
+        "Expert"
+      ],
+      "question": "Test case và test scenario khác nhau?",
+      "answer": "Scenario mô tả tình huống cần kiểm; test case cụ thể hóa tiền điều kiện, dữ liệu, bước hoặc hành động và expected result.",
+      "createdAt": "2026-12-01",
+      "difficulty": "Kiến thức chung",
+      "source": "https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/"
+    },
+    {
+      "id": "bank_15_2",
+      "skill": "Test case/Test plan",
+      "levels": [
+        "1 năm",
+        "2 năm",
+        "3 năm",
+        "4 năm",
+        "5 năm",
+        "6 năm",
+        "Trên 5 năm",
+        "Entry Level",
+        "Intermediate",
+        "Expert"
+      ],
+      "question": "Equivalence partitioning và boundary value analysis?",
+      "answer": "Chia đầu vào thành lớp dự kiến xử lý tương tự, sau đó chọn đại diện; kiểm giá trị ở và quanh biên vì lỗi thường xảy ra tại đó.",
+      "createdAt": "2026-12-01",
+      "difficulty": "Kiến thức chung",
+      "source": "https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/"
+    },
+    {
+      "id": "bank_15_3",
+      "skill": "Test case/Test plan",
+      "levels": [
+        "1 năm",
+        "2 năm",
+        "3 năm",
+        "4 năm",
+        "5 năm",
+        "6 năm",
+        "Trên 5 năm",
+        "Entry Level",
+        "Intermediate",
+        "Expert"
+      ],
+      "question": "Decision table dùng khi nào?",
+      "answer": "Khi nhiều điều kiện kết hợp tạo các hành động khác nhau. Liệt kê quy tắc hợp lệ và chọn ca kiểm bao phủ tổ hợp cần thiết.",
+      "createdAt": "2026-12-01",
+      "difficulty": "Kiến thức chung",
+      "source": "https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/"
+    },
+    {
+      "id": "bank_15_4",
+      "skill": "Test case/Test plan",
+      "levels": [
+        "1 năm",
+        "2 năm",
+        "3 năm",
+        "4 năm",
+        "5 năm",
+        "6 năm",
+        "Trên 5 năm",
+        "Entry Level",
+        "Intermediate",
+        "Expert"
+      ],
+      "question": "Test plan cần có gì?",
+      "answer": "Mục tiêu, phạm vi, rủi ro, cách tiếp cận, môi trường/dữ liệu, nguồn lực, lịch, tiêu chí vào/ra và cách báo cáo.",
+      "createdAt": "2026-12-01",
+      "difficulty": "Kiến thức chung",
+      "source": "https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/"
+    },
+    {
+      "id": "bank_15_5",
+      "skill": "Test case/Test plan",
+      "levels": [
+        "1 năm",
+        "2 năm",
+        "Entry Level"
+      ],
+      "question": "Trường tuổi hợp lệ 18–60, chọn test nào?",
+      "answer": "Kiểm 17,18,19,59,60,61 và đại diện giữa khoảng; thêm null/sai kiểu nếu trường hỗ trợ nhập. Xác minh quy tắc inclusive.",
+      "createdAt": "2026-12-01",
+      "difficulty": "Nền tảng",
+      "source": "https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/"
+    },
+    {
+      "id": "bank_15_6",
+      "skill": "Test case/Test plan",
+      "levels": [
+        "3 năm",
+        "4 năm",
+        "Intermediate"
+      ],
+      "question": "Khi deadline chỉ còn một ngày, ưu tiên ca nào?",
+      "answer": "Đánh giá ảnh hưởng × khả năng lỗi, chọn luồng chính, thay đổi gần nhất và tích hợp rủi ro cao. Công khai phần chưa kiểm và rủi ro tồn dư.",
+      "createdAt": "2026-12-01",
+      "difficulty": "Thực hành",
+      "source": "https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/"
+    },
+    {
+      "id": "bank_15_7",
+      "skill": "Test case/Test plan",
+      "levels": [
+        "5 năm",
+        "6 năm",
+        "Trên 5 năm",
+        "Expert"
+      ],
+      "question": "Thiết kế kế hoạch regression cho hệ thống nhiều module?",
+      "answer": "Lập bản đồ dependency, dữ liệu và rủi ro; phân tầng smoke, targeted regression và full suite; dùng traceability, tiêu chí release và theo dõi lỗi thoát.",
+      "createdAt": "2026-12-01",
+      "difficulty": "Nâng cao",
+      "source": "https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/"
+    },
+    {
+      "id": "bank_16_1",
+      "skill": "Data/ETL test",
+      "levels": [
+        "1 năm",
+        "2 năm",
+        "3 năm",
+        "4 năm",
+        "5 năm",
+        "6 năm",
+        "Trên 5 năm",
+        "Entry Level",
+        "Intermediate",
+        "Expert"
+      ],
+      "question": "ETL là gì?",
+      "answer": "Extract lấy dữ liệu, Transform chuyển đổi theo quy tắc, Load ghi vào đích. Kiểm tính đầy đủ, chính xác và nhất quán qua từng bước.",
+      "createdAt": "2026-12-01",
+      "difficulty": "Kiến thức chung",
+      "source": "https://www.postgresql.org/docs/current/tutorial.html"
+    },
+    {
+      "id": "bank_16_2",
+      "skill": "Data/ETL test",
+      "levels": [
+        "1 năm",
+        "2 năm",
+        "3 năm",
+        "4 năm",
+        "5 năm",
+        "6 năm",
+        "Trên 5 năm",
+        "Entry Level",
+        "Intermediate",
+        "Expert"
+      ],
+      "question": "Data reconciliation là gì?",
+      "answer": "Đối chiếu nguồn/đích theo số lượng, khóa, tổng nghiệp vụ và giá trị; xử lý khác biệt do filter/transform hợp lệ.",
+      "createdAt": "2026-12-01",
+      "difficulty": "Kiến thức chung",
+      "source": "https://www.postgresql.org/docs/current/tutorial.html"
+    },
+    {
+      "id": "bank_16_3",
+      "skill": "Data/ETL test",
+      "levels": [
+        "1 năm",
+        "2 năm",
+        "3 năm",
+        "4 năm",
+        "5 năm",
+        "6 năm",
+        "Trên 5 năm",
+        "Entry Level",
+        "Intermediate",
+        "Expert"
+      ],
+      "question": "Kiểm tra null và duplicate thế nào?",
+      "answer": "Xác định cột bắt buộc và khóa nghiệp vụ; đếm NULL, nhóm theo khóa để tìm trùng, đối chiếu quy tắc dedup.",
+      "createdAt": "2026-12-01",
+      "difficulty": "Kiến thức chung",
+      "source": "https://www.postgresql.org/docs/current/tutorial.html"
+    },
+    {
+      "id": "bank_16_4",
+      "skill": "Data/ETL test",
+      "levels": [
+        "1 năm",
+        "2 năm",
+        "3 năm",
+        "4 năm",
+        "5 năm",
+        "6 năm",
+        "Trên 5 năm",
+        "Entry Level",
+        "Intermediate",
+        "Expert"
+      ],
+      "question": "Kiểm thử dữ liệu ngày giờ cần lưu ý gì?",
+      "answer": "Timezone, định dạng, DST nếu có, ngày biên, giá trị không hợp lệ và cách chuyển UTC/local; kiểm cả truy vấn báo cáo.",
+      "createdAt": "2026-12-01",
+      "difficulty": "Kiến thức chung",
+      "source": "https://www.postgresql.org/docs/current/tutorial.html"
+    },
+    {
+      "id": "bank_16_5",
+      "skill": "Data/ETL test",
+      "levels": [
+        "1 năm",
+        "2 năm",
+        "Entry Level"
+      ],
+      "question": "Bạn kiểm tra mapping cột nguồn sang đích ra sao?",
+      "answer": "Dùng bộ dữ liệu nhỏ có expected rõ, đối chiếu kiểu, giá trị, rounding, null/default và quy tắc chuyển đổi.",
+      "createdAt": "2026-12-01",
+      "difficulty": "Nền tảng",
+      "source": "https://www.postgresql.org/docs/current/tutorial.html"
+    },
+    {
+      "id": "bank_16_6",
+      "skill": "Data/ETL test",
+      "levels": [
+        "3 năm",
+        "4 năm",
+        "Intermediate"
+      ],
+      "question": "Kiểm thử incremental load thế nào?",
+      "answer": "Tạo dữ liệu mới/sửa/xóa và bản ghi đến muộn, chạy lặp theo watermark; kiểm không bỏ sót, không nhân đôi và xử lý checkpoint.",
+      "createdAt": "2026-12-01",
+      "difficulty": "Thực hành",
+      "source": "https://www.postgresql.org/docs/current/tutorial.html"
+    },
+    {
+      "id": "bank_16_7",
+      "skill": "Data/ETL test",
+      "levels": [
+        "5 năm",
+        "6 năm",
+        "Trên 5 năm",
+        "Expert"
+      ],
+      "question": "Thiết kế test cho pipeline dữ liệu lớn?",
+      "answer": "Kết hợp schema/ràng buộc, đối chiếu aggregate và mẫu theo phân vùng, kiểm end-to-end cho luồng quan trọng, kiểm retry/idempotency; theo dõi freshness và lineage.",
+      "createdAt": "2026-12-01",
+      "difficulty": "Nâng cao",
+      "source": "https://www.postgresql.org/docs/current/tutorial.html"
+    },
+    {
+      "id": "bank_17_1",
+      "skill": "Manual test",
+      "levels": [
+        "1 năm",
+        "2 năm",
+        "3 năm",
+        "4 năm",
+        "5 năm",
+        "6 năm",
+        "Trên 5 năm",
+        "Entry Level",
+        "Intermediate",
+        "Expert"
+      ],
+      "question": "Smoke, sanity và regression khác nhau?",
+      "answer": "Smoke kiểm khả năng dùng cơ bản của build; sanity thường là kiểm hẹp sau thay đổi; regression tìm tác động ngoài dự kiến. Tên gọi có thể khác theo team.",
+      "createdAt": "2026-12-01",
+      "difficulty": "Kiến thức chung",
+      "source": "https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/"
+    },
+    {
+      "id": "bank_17_2",
+      "skill": "Manual test",
+      "levels": [
+        "1 năm",
+        "2 năm",
+        "3 năm",
+        "4 năm",
+        "5 năm",
+        "6 năm",
+        "Trên 5 năm",
+        "Entry Level",
+        "Intermediate",
+        "Expert"
+      ],
+      "question": "Severity và priority khác nhau?",
+      "answer": "Severity phản ánh tác động lỗi; priority phản ánh mức độ cần xử lý sớm. Ví dụ typo trang chủ có thể priority cao dù severity thấp.",
+      "createdAt": "2026-12-01",
+      "difficulty": "Kiến thức chung",
+      "source": "https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/"
+    },
+    {
+      "id": "bank_17_3",
+      "skill": "Manual test",
+      "levels": [
+        "1 năm",
+        "2 năm",
+        "3 năm",
+        "4 năm",
+        "5 năm",
+        "6 năm",
+        "Trên 5 năm",
+        "Entry Level",
+        "Intermediate",
+        "Expert"
+      ],
+      "question": "Exploratory testing là gì?",
+      "answer": "Học, thiết kế và thực hiện test đồng thời theo mục tiêu; ghi charter, thời gian, quan sát và bằng chứng để có thể tái hiện.",
+      "createdAt": "2026-12-01",
+      "difficulty": "Kiến thức chung",
+      "source": "https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/"
+    },
+    {
+      "id": "bank_17_4",
+      "skill": "Manual test",
+      "levels": [
+        "1 năm",
+        "2 năm",
+        "3 năm",
+        "4 năm",
+        "5 năm",
+        "6 năm",
+        "Trên 5 năm",
+        "Entry Level",
+        "Intermediate",
+        "Expert"
+      ],
+      "question": "Bug report tốt gồm gì?",
+      "answer": "Tiêu đề rõ, môi trường/build, precondition, bước tái hiện, expected/actual, tần suất, bằng chứng và tác động.",
+      "createdAt": "2026-12-01",
+      "difficulty": "Kiến thức chung",
+      "source": "https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/"
+    },
+    {
+      "id": "bank_17_5",
+      "skill": "Manual test",
+      "levels": [
+        "1 năm",
+        "2 năm",
+        "Entry Level"
+      ],
+      "question": "Test giỏ hàng đơn giản gồm ca nào?",
+      "answer": "Thêm/xóa/sửa số lượng, tính tổng, tồn kho, khuyến mãi, giỏ rỗng, refresh và đăng nhập/đăng xuất theo quy tắc.",
+      "createdAt": "2026-12-01",
+      "difficulty": "Nền tảng",
+      "source": "https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/"
+    },
+    {
+      "id": "bank_17_6",
+      "skill": "Manual test",
+      "levels": [
+        "3 năm",
+        "4 năm",
+        "Intermediate"
+      ],
+      "question": "Dev báo không tái hiện được bug, làm gì?",
+      "answer": "Xác nhận môi trường, dữ liệu, timing, log và video; tạo bộ bước tối giản, thử build tương ứng và phối hợp tái hiện.",
+      "createdAt": "2026-12-01",
+      "difficulty": "Thực hành",
+      "source": "https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/"
+    },
+    {
+      "id": "bank_17_7",
+      "skill": "Manual test",
+      "levels": [
+        "5 năm",
+        "6 năm",
+        "Trên 5 năm",
+        "Expert"
+      ],
+      "question": "Làm sao đánh giá release readiness khi chưa test hết?",
+      "answer": "Tổng hợp rủi ro, coverage luồng trọng yếu, defect mở, blocker, môi trường và giới hạn kiểm thử; đề xuất phương án giảm rủi ro và quyết định cùng stakeholder.",
+      "createdAt": "2026-12-01",
+      "difficulty": "Nâng cao",
+      "source": "https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/"
+    },
+    {
+      "id": "bank_18_1",
+      "skill": "Jira",
+      "levels": [
+        "1 năm",
+        "2 năm",
+        "3 năm",
+        "4 năm",
+        "5 năm",
+        "6 năm",
+        "Trên 5 năm",
+        "Entry Level",
+        "Intermediate",
+        "Expert"
+      ],
+      "question": "Issue và workflow là gì?",
+      "answer": "Issue là đơn vị theo dõi công việc/lỗi; workflow là các trạng thái và chuyển trạng thái được cấu hình theo dự án.",
+      "createdAt": "2026-12-01",
+      "difficulty": "Kiến thức chung",
+      "source": "https://support.testrail.com/hc/en-us/articles/7664835909524-Integrate-with-Jira"
+    },
+    {
+      "id": "bank_18_2",
+      "skill": "Jira",
+      "levels": [
+        "1 năm",
+        "2 năm",
+        "3 năm",
+        "4 năm",
+        "5 năm",
+        "6 năm",
+        "Trên 5 năm",
+        "Entry Level",
+        "Intermediate",
+        "Expert"
+      ],
+      "question": "Bug cần liên kết gì trong Jira?",
+      "answer": "Story hoặc yêu cầu liên quan, build/phiên bản, test case và bằng chứng phù hợp. Link giúp traceability, không thay thế mô tả lỗi.",
+      "createdAt": "2026-12-01",
+      "difficulty": "Kiến thức chung",
+      "source": "https://support.testrail.com/hc/en-us/articles/7664835909524-Integrate-with-Jira"
+    },
+    {
+      "id": "bank_18_3",
+      "skill": "Jira",
+      "levels": [
+        "1 năm",
+        "2 năm",
+        "3 năm",
+        "4 năm",
+        "5 năm",
+        "6 năm",
+        "Trên 5 năm",
+        "Entry Level",
+        "Intermediate",
+        "Expert"
+      ],
+      "question": "Priority và severity trong Jira có mặc định giống mọi dự án không?",
+      "answer": "Không. Priority là trường có thể cấu hình; severity có thể là trường riêng. Thống nhất cách dùng với team.",
+      "createdAt": "2026-12-01",
+      "difficulty": "Kiến thức chung",
+      "source": "https://support.testrail.com/hc/en-us/articles/7664835909524-Integrate-with-Jira"
+    },
+    {
+      "id": "bank_18_4",
+      "skill": "Jira",
+      "levels": [
+        "1 năm",
+        "2 năm",
+        "3 năm",
+        "4 năm",
+        "5 năm",
+        "6 năm",
+        "Trên 5 năm",
+        "Entry Level",
+        "Intermediate",
+        "Expert"
+      ],
+      "question": "JQL dùng làm gì?",
+      "answer": "Truy vấn issue theo điều kiện; ví dụ project = QA AND status = Open để tìm issue mở của project QA.",
+      "createdAt": "2026-12-01",
+      "difficulty": "Kiến thức chung",
+      "source": "https://support.testrail.com/hc/en-us/articles/7664835909524-Integrate-with-Jira"
+    },
+    {
+      "id": "bank_18_5",
+      "skill": "Jira",
+      "levels": [
+        "1 năm",
+        "2 năm",
+        "Entry Level"
+      ],
+      "question": "Tạo bug rõ ràng thế nào?",
+      "answer": "Chọn project/type đúng, tiêu đề cụ thể, mô tả expected/actual, bước, môi trường và bằng chứng đã che dữ liệu nhạy cảm.",
+      "createdAt": "2026-12-01",
+      "difficulty": "Nền tảng",
+      "source": "https://support.testrail.com/hc/en-us/articles/7664835909524-Integrate-with-Jira"
+    },
+    {
+      "id": "bank_18_6",
+      "skill": "Jira",
+      "levels": [
+        "3 năm",
+        "4 năm",
+        "Intermediate"
+      ],
+      "question": "Xây dashboard theo dõi regression bug thế nào?",
+      "answer": "Lọc theo release, component, status, priority và nhãn regression; theo dõi xu hướng, tuổi bug và blocker, tránh chỉ đếm tổng lỗi.",
+      "createdAt": "2026-12-01",
+      "difficulty": "Thực hành",
+      "source": "https://support.testrail.com/hc/en-us/articles/7664835909524-Integrate-with-Jira"
+    },
+    {
+      "id": "bank_18_7",
+      "skill": "Jira",
+      "levels": [
+        "5 năm",
+        "6 năm",
+        "Trên 5 năm",
+        "Expert"
+      ],
+      "question": "Quản lý traceability giữa yêu cầu, test và defect?",
+      "answer": "Dùng liên kết có quy ước, đồng bộ công cụ test management nếu có; kiểm orphan link, báo cáo coverage/rủi ro và giữ lịch sử trạng thái.",
+      "createdAt": "2026-12-01",
+      "difficulty": "Nâng cao",
+      "source": "https://support.testrail.com/hc/en-us/articles/7664835909524-Integrate-with-Jira"
+    },
+    {
+      "id": "bank_19_1",
+      "skill": "TestRail",
+      "levels": [
+        "1 năm",
+        "2 năm",
+        "3 năm",
+        "4 năm",
+        "5 năm",
+        "6 năm",
+        "Trên 5 năm",
+        "Entry Level",
+        "Intermediate",
+        "Expert"
+      ],
+      "question": "Test case và test run khác nhau?",
+      "answer": "Case là định nghĩa kiểm thử; run là tập case được thực hiện trong ngữ cảnh build/môi trường cụ thể, có kết quả riêng.",
+      "createdAt": "2026-12-01",
+      "difficulty": "Kiến thức chung",
+      "source": "https://support.testrail.com/hc/en-us/articles/7664835909524-Integrate-with-Jira"
+    },
+    {
+      "id": "bank_19_2",
+      "skill": "TestRail",
+      "levels": [
+        "1 năm",
+        "2 năm",
+        "3 năm",
+        "4 năm",
+        "5 năm",
+        "6 năm",
+        "Trên 5 năm",
+        "Entry Level",
+        "Intermediate",
+        "Expert"
+      ],
+      "question": "Test plan và milestone dùng làm gì?",
+      "answer": "Plan tổ chức nhiều run/cấu hình; milestone gắn mục tiêu hoặc mốc release. Cách tổ chức phụ thuộc quy trình dự án.",
+      "createdAt": "2026-12-01",
+      "difficulty": "Kiến thức chung",
+      "source": "https://support.testrail.com/hc/en-us/articles/7664835909524-Integrate-with-Jira"
+    },
+    {
+      "id": "bank_19_3",
+      "skill": "TestRail",
+      "levels": [
+        "1 năm",
+        "2 năm",
+        "3 năm",
+        "4 năm",
+        "5 năm",
+        "6 năm",
+        "Trên 5 năm",
+        "Entry Level",
+        "Intermediate",
+        "Expert"
+      ],
+      "question": "Passed, Failed, Blocked khác nhau?",
+      "answer": "Passed đạt expected; Failed không đạt; Blocked chưa thể thực hiện do phụ thuộc. Không dùng Blocked để che failure đã quan sát.",
+      "createdAt": "2026-12-01",
+      "difficulty": "Kiến thức chung",
+      "source": "https://support.testrail.com/hc/en-us/articles/7664835909524-Integrate-with-Jira"
+    },
+    {
+      "id": "bank_19_4",
+      "skill": "TestRail",
+      "levels": [
+        "1 năm",
+        "2 năm",
+        "3 năm",
+        "4 năm",
+        "5 năm",
+        "6 năm",
+        "Trên 5 năm",
+        "Entry Level",
+        "Intermediate",
+        "Expert"
+      ],
+      "question": "Liên kết Jira có ích gì?",
+      "answer": "Theo dõi yêu cầu và defect liên quan đến case/result, giúp truy vết. Kiểm tra quyền và mapping cấu hình.",
+      "createdAt": "2026-12-01",
+      "difficulty": "Kiến thức chung",
+      "source": "https://support.testrail.com/hc/en-us/articles/7664835909524-Integrate-with-Jira"
+    },
+    {
+      "id": "bank_19_5",
+      "skill": "TestRail",
+      "levels": [
+        "1 năm",
+        "2 năm",
+        "Entry Level"
+      ],
+      "question": "Ghi kết quả test thủ công ra sao?",
+      "answer": "Chọn run/case, ghi trạng thái, build, dữ liệu và bằng chứng; link defect nếu fail; không sửa expected để làm pass.",
+      "createdAt": "2026-12-01",
+      "difficulty": "Nền tảng",
+      "source": "https://support.testrail.com/hc/en-us/articles/7664835909524-Integrate-with-Jira"
+    },
+    {
+      "id": "bank_19_6",
+      "skill": "TestRail",
+      "levels": [
+        "3 năm",
+        "4 năm",
+        "Intermediate"
+      ],
+      "question": "Tổ chức regression nhiều browser thế nào?",
+      "answer": "Dùng run/cấu hình phân theo browser và môi trường, dùng lại case, theo dõi kết quả riêng và nhóm luồng rủi ro cao.",
+      "createdAt": "2026-12-01",
+      "difficulty": "Thực hành",
+      "source": "https://support.testrail.com/hc/en-us/articles/7664835909524-Integrate-with-Jira"
+    },
+    {
+      "id": "bank_19_7",
+      "skill": "TestRail",
+      "levels": [
+        "5 năm",
+        "6 năm",
+        "Trên 5 năm",
+        "Expert"
+      ],
+      "question": "Làm sao giữ test repository không phình to?",
+      "answer": "Review case trùng/lỗi thời, phân loại theo chức năng và rủi ro, dùng shared steps hợp lý, liên kết yêu cầu và đo coverage có ý nghĩa.",
+      "createdAt": "2026-12-01",
+      "difficulty": "Nâng cao",
+      "source": "https://support.testrail.com/hc/en-us/articles/7664835909524-Integrate-with-Jira"
+    },
+    {
+      "id": "bank_20_1",
+      "skill": "Mobile test",
+      "levels": [
+        "1 năm",
+        "2 năm",
+        "3 năm",
+        "4 năm",
+        "5 năm",
+        "6 năm",
+        "Trên 5 năm",
+        "Entry Level",
+        "Intermediate",
+        "Expert"
+      ],
+      "question": "Native, hybrid và mobile web khác nhau?",
+      "answer": "Native dùng nền tảng thiết bị; hybrid kết hợp nội dung web trong app; mobile web chạy browser. Phạm vi test, locator và tích hợp hệ điều hành khác nhau.",
+      "createdAt": "2026-12-01",
+      "difficulty": "Kiến thức chung",
+      "source": "https://developer.android.com/training/testing/fundamentals/strategies"
+    },
+    {
+      "id": "bank_20_2",
+      "skill": "Mobile test",
+      "levels": [
+        "1 năm",
+        "2 năm",
+        "3 năm",
+        "4 năm",
+        "5 năm",
+        "6 năm",
+        "Trên 5 năm",
+        "Entry Level",
+        "Intermediate",
+        "Expert"
+      ],
+      "question": "Bạn kiểm tra app lifecycle gì?",
+      "answer": "Mở app, background/foreground, kill/relaunch, xoay màn hình và cập nhật; kiểm mất state, dữ liệu và khôi phục luồng.",
+      "createdAt": "2026-12-01",
+      "difficulty": "Kiến thức chung",
+      "source": "https://developer.android.com/training/testing/fundamentals/strategies"
+    },
+    {
+      "id": "bank_20_3",
+      "skill": "Mobile test",
+      "levels": [
+        "1 năm",
+        "2 năm",
+        "3 năm",
+        "4 năm",
+        "5 năm",
+        "6 năm",
+        "Trên 5 năm",
+        "Entry Level",
+        "Intermediate",
+        "Expert"
+      ],
+      "question": "Test mạng di động cần gì?",
+      "answer": "Wi-Fi/mobile, mạng chậm, mất mạng, chuyển mạng và retry; xác minh thông báo, dữ liệu không trùng và khôi phục.",
+      "createdAt": "2026-12-01",
+      "difficulty": "Kiến thức chung",
+      "source": "https://developer.android.com/training/testing/fundamentals/strategies"
+    },
+    {
+      "id": "bank_20_4",
+      "skill": "Mobile test",
+      "levels": [
+        "1 năm",
+        "2 năm",
+        "3 năm",
+        "4 năm",
+        "5 năm",
+        "6 năm",
+        "Trên 5 năm",
+        "Entry Level",
+        "Intermediate",
+        "Expert"
+      ],
+      "question": "Permission test gồm ca nào?",
+      "answer": "Cho phép, từ chối, thu hồi sau cấp, permission bị hạn chế; kiểm tính năng suy giảm hợp lý và không yêu cầu quyền không cần thiết.",
+      "createdAt": "2026-12-01",
+      "difficulty": "Kiến thức chung",
+      "source": "https://developer.android.com/training/testing/fundamentals/strategies"
+    },
+    {
+      "id": "bank_20_5",
+      "skill": "Mobile test",
+      "levels": [
+        "1 năm",
+        "2 năm",
+        "Entry Level"
+      ],
+      "question": "Kiểm thử cài đặt và cập nhật app thế nào?",
+      "answer": "Cài mới, nâng cấp từ bản hỗ trợ, giữ dữ liệu cần thiết, quyền và rollback nếu quy trình hỗ trợ; kiểm ứng dụng khởi động.",
+      "createdAt": "2026-12-01",
+      "difficulty": "Nền tảng",
+      "source": "https://developer.android.com/training/testing/fundamentals/strategies"
+    },
+    {
+      "id": "bank_20_6",
+      "skill": "Mobile test",
+      "levels": [
+        "3 năm",
+        "4 năm",
+        "Intermediate"
+      ],
+      "question": "Chọn ma trận thiết bị ra sao?",
+      "answer": "Dựa trên OS, kích thước, thiết bị phổ biến, phần cứng và rủi ro; phối hợp emulator nhanh với thiết bị thật.",
+      "createdAt": "2026-12-01",
+      "difficulty": "Thực hành",
+      "source": "https://developer.android.com/training/testing/fundamentals/strategies"
+    },
+    {
+      "id": "bank_20_7",
+      "skill": "Mobile test",
+      "levels": [
+        "5 năm",
+        "6 năm",
+        "Trên 5 năm",
+        "Expert"
+      ],
+      "question": "Thiết kế mobile regression cho release thường xuyên?",
+      "answer": "Ưu tiên unit/component và API, smoke UI thiết bị thật, ma trận theo rủi ro, kiểm lifecycle/mạng, thu crash và log; cân bằng chi phí device farm.",
+      "createdAt": "2026-12-01",
+      "difficulty": "Nâng cao",
+      "source": "https://developer.android.com/training/testing/fundamentals/strategies"
+    },
+    {
+      "id": "bank_21_1",
+      "skill": "Game",
+      "levels": [
+        "1 năm",
+        "2 năm",
+        "3 năm",
+        "4 năm",
+        "5 năm",
+        "6 năm",
+        "Trên 5 năm",
+        "Entry Level",
+        "Intermediate",
+        "Expert"
+      ],
+      "question": "Game testing khác ứng dụng nghiệp vụ ở đâu?",
+      "answer": "Ngoài chức năng cần kiểm mechanics, vật lý, hiệu năng, trải nghiệm, điều khiển và trạng thái game; kết quả có thể phụ thuộc thời gian hoặc ngẫu nhiên.",
+      "createdAt": "2026-12-01",
+      "difficulty": "Kiến thức chung",
+      "source": "https://istqb.org/certifications/certified-tester-game-testing-ct-game/"
+    },
+    {
+      "id": "bank_21_2",
+      "skill": "Game",
+      "levels": [
+        "1 năm",
+        "2 năm",
+        "3 năm",
+        "4 năm",
+        "5 năm",
+        "6 năm",
+        "Trên 5 năm",
+        "Entry Level",
+        "Intermediate",
+        "Expert"
+      ],
+      "question": "Game state là gì?",
+      "answer": "Trạng thái như vị trí, tài nguyên, tiến độ và nhiệm vụ. Kiểm việc chuyển trạng thái đúng và khôi phục khi load/save.",
+      "createdAt": "2026-12-01",
+      "difficulty": "Kiến thức chung",
+      "source": "https://istqb.org/certifications/certified-tester-game-testing-ct-game/"
+    },
+    {
+      "id": "bank_21_3",
+      "skill": "Game",
+      "levels": [
+        "1 năm",
+        "2 năm",
+        "3 năm",
+        "4 năm",
+        "5 năm",
+        "6 năm",
+        "Trên 5 năm",
+        "Entry Level",
+        "Intermediate",
+        "Expert"
+      ],
+      "question": "FPS và frame time liên quan thế nào?",
+      "answer": "FPS là số khung hình/giây; frame time đo thời gian từng khung. Frame time không đều có thể tạo giật dù FPS trung bình tốt.",
+      "createdAt": "2026-12-01",
+      "difficulty": "Kiến thức chung",
+      "source": "https://istqb.org/certifications/certified-tester-game-testing-ct-game/"
+    },
+    {
+      "id": "bank_21_4",
+      "skill": "Game",
+      "levels": [
+        "1 năm",
+        "2 năm",
+        "3 năm",
+        "4 năm",
+        "5 năm",
+        "6 năm",
+        "Trên 5 năm",
+        "Entry Level",
+        "Intermediate",
+        "Expert"
+      ],
+      "question": "Localization game cần kiểm gì?",
+      "answer": "Bản dịch, font, độ dài, placeholder, UI và nội dung phù hợp locale; kiểm trong bối cảnh tương tác thật.",
+      "createdAt": "2026-12-01",
+      "difficulty": "Kiến thức chung",
+      "source": "https://istqb.org/certifications/certified-tester-game-testing-ct-game/"
+    },
+    {
+      "id": "bank_21_5",
+      "skill": "Game",
+      "levels": [
+        "1 năm",
+        "2 năm",
+        "Entry Level"
+      ],
+      "question": "Test hệ thống save/load ra sao?",
+      "answer": "Lưu ở nhiều mốc, thoát/mở lại, kiểm inventory, quest, checkpoint; thử dữ liệu lỗi và phục hồi theo đặc tả.",
+      "createdAt": "2026-12-01",
+      "difficulty": "Nền tảng",
+      "source": "https://istqb.org/certifications/certified-tester-game-testing-ct-game/"
+    },
+    {
+      "id": "bank_21_6",
+      "skill": "Game",
+      "levels": [
+        "3 năm",
+        "4 năm",
+        "Intermediate"
+      ],
+      "question": "Bạn kiểm tra logic vật phẩm bị nhân đôi thế nào?",
+      "answer": "Dùng save thử, thao tác nhận/đổi vật phẩm, mất mạng và retry có kiểm soát; đối chiếu inventory trước/sau và rule giao dịch.",
+      "createdAt": "2026-12-01",
+      "difficulty": "Thực hành",
+      "source": "https://istqb.org/certifications/certified-tester-game-testing-ct-game/"
+    },
+    {
+      "id": "bank_21_7",
+      "skill": "Game",
+      "levels": [
+        "5 năm",
+        "6 năm",
+        "Trên 5 năm",
+        "Expert"
+      ],
+      "question": "Thiết kế regression game đa nền tảng?",
+      "answer": "Phân loại mechanics, save, multiplayer và platform; chọn ma trận hardware, kiểm performance và dữ liệu theo phiên bản, dùng automation cho logic có oracle ổn định.",
+      "createdAt": "2026-12-01",
+      "difficulty": "Nâng cao",
+      "source": "https://istqb.org/certifications/certified-tester-game-testing-ct-game/"
+    }
+  ]
+}
