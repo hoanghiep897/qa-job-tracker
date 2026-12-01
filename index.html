@@ -81,6 +81,7 @@ button{padding:10px 15px;border:0;border-radius:9px;background:#175caa;color:whi
 #questionForm{padding:18px;border:1px solid #d5e0ed;background:#f8fbff;border-radius:12px;margin:15px 0}#questionForm h3{margin-top:0;font-size:16px}#questionForm fieldset{margin:14px 0;border:1px solid #cbd5e1;border-radius:8px}#questionForm legend{font-size:12px;font-weight:600;color:#52657c}.q-levels{display:flex;gap:10px 16px;flex-wrap:wrap}.q-level{font-size:13px;display:flex;align-items:center;gap:4px}.q-level input{accent-color:#175caa}textarea,input[type=search]{width:100%;border:1px solid #cbd5e1;border-radius:9px;padding:10px;font:inherit;font-size:14px;background:white}textarea{resize:vertical;margin-bottom:12px}.question-group{margin-top:20px}.question-group h3{font-size:15px;margin:0 0 8px}.question-item{border-bottom:1px solid #e1e7ef;padding:4px 0}.question-item summary{color:#172332;white-space:pre-wrap;overflow-wrap:anywhere}.q-answer{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65;font-size:14px}.q-meta{font-size:12px;color:#607083}.q-row-actions{display:flex;gap:8px;padding-bottom:10px}.q-row-actions button{font-size:12px;padding:7px 10px}#questionLibrary{margin-top:24px;border-top:1px solid #e1e7ef}
 @media(max-width:580px){.upskill-control>div:first-child{flex:1 1 100%}.upskill-modes button{flex:1 1 auto;font-size:12px}.question-controls{grid-template-columns:1fr}.skill-line{grid-template-columns:minmax(85px,1fr) minmax(35px,.55fr) auto;gap:7px}.skill-line small{font-size:11px}}
 .bank-download,.q-source{text-decoration:none}.q-source{display:inline-block;color:#175caa;font-size:13px;margin:0 0 10px;text-decoration:underline}.question-controls{grid-template-columns:repeat(3,minmax(0,1fr))}.question-actions .file-action{display:inline-block}.q-meta{overflow-wrap:anywhere}@media(max-width:700px){.question-controls{grid-template-columns:1fr}}
+.question-group{margin-top:9px;padding:0 12px;border:1px solid #e1e7ef;border-radius:9px}.question-group-title{cursor:pointer;font-size:14px;font-weight:650;color:#24557d;padding:13px 0}.question-group[open]{padding-bottom:8px}.question-group .question-item:last-child{border-bottom:0}
 </style></head>
 <body><header><h1>QA Job Tracker <span style="font-weight:400;color:#7cc7fe">/ Market Insights</span></h1><p>Phân tích JD QA · Automation · SDET — miễn phí, không cần đăng nhập</p></header>
 <main>
@@ -535,13 +536,13 @@ function questionItem(q){
  });
  actions.append(edit,del);detail.append(actions);return detail;
 }
-function renderQuestionGroups(container,items,empty){
+function renderQuestionGroups(container,items,empty,{expand=false}={}){
  container.replaceChildren();if(!items.length){container.textContent=empty;return}
  const groups=new Map();
  for(const q of items){const key=qKey(q.skill);if(!groups.has(key))groups.set(key,{name:q.skill,items:[]});groups.get(key).items.push(q)}
  for(const group of [...groups.values()].sort((a,b)=>a.name.localeCompare(b.name,"vi"))){
-   const section=makeNode("section",undefined,"question-group");
-   section.append(makeNode("h3",group.name+" · "+group.items.length+" câu"));
+   const section=makeNode("details",undefined,"question-group");section.open=expand;
+   section.append(makeNode("summary",group.name+" · "+group.items.length+" câu","question-group-title"));
    for(const q of group.items)section.append(questionItem(q));container.append(section);
  }
 }
@@ -560,7 +561,7 @@ function renderQuestions(){
    ?"Kho chung: "+defaultQuestions.length+" câu · "+covered.size+" kỹ năng · "+questions.length+" câu cá nhân"+
      (!whole&&missing.length?" · "+missing.length+" kỹ năng mới chưa có câu mặc định: "+missing.map(x=>x.name).join(", "):"")
    :bankLoadState==="error"?"Chưa tải được kho chung. Hãy tải lại trang; câu cá nhân vẫn có thể dùng.":"Đang tải kho câu hỏi chung…";
- renderQuestionGroups($("#questionList"),visible,"Chưa có câu hỏi phù hợp. Hãy đổi bộ lọc hoặc tự thêm.");
+ renderQuestionGroups($("#questionList"),visible,"Chưa có câu hỏi phù hợp. Hãy đổi bộ lọc hoặc tự thêm.",{expand:Boolean(filter.value||term)});
  // Archive only personal questions, never duplicate the entire public bank.
  renderQuestionGroups($("#questionLibraryList"),questions.filter(q=>!cohortQuestions.some(x=>x.id===q.id)),"Không có câu cá nhân ngoài nhóm đang xem.");
  if(qStorageError)$("#questionStatus").textContent=qStorageError;
