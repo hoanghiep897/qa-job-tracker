@@ -28,9 +28,18 @@ class PublicBankTests(unittest.TestCase):
         by_skill={}
         for q in rows:
             self.assertTrue(q["question"].strip() and q["answer"].strip())
+            if q.get("sourceType") == "manager":
+                self.assertNotIn("source",q)
+                self.assertTrue(q["section"])
+                continue
             self.assertTrue(q["source"].startswith("https://"))
             self.assertIn(q["difficulty"],["Kiến thức chung","Nền tảng","Thực hành","Nâng cao"])
             by_skill.setdefault(q["skill"],[]).append(q)
+        manager=[q for q in rows if q.get("sourceType")=="manager"]
+        self.assertEqual(len(manager),57)
+        self.assertEqual([q["ordinal"] for q in manager],list(range(1,58)))
+        self.assertEqual(sorted({q["sectionOrder"] for q in manager}),list(range(1,13)))
+        self.assertEqual(len([q for q in rows if q.get("sourceType")!="manager"]),301)
         self.assertGreaterEqual(len(by_skill),43)
         for skill,items in by_skill.items():
             self.assertGreaterEqual(len(items),7,skill)
@@ -66,7 +75,7 @@ vm.runInContext([
  'assert(defaultQuestions.length>=301&&questions.length===0,"Shared bank separate from personal storage");',
  'all=[{experience_text:"5 năm",skills:["SQL/Database","Playwright"]}];',
  '$("#targetExperience").value="5";$("#questionScope").value="cohort";setUpskillMode("questions");',
- 'assert($("#questionTitle").textContent.includes("10 câu"),"Five questions per skill in target");',
+ 'assert($("#questionTitle").textContent.includes("15 câu"),"Original and supplied SQL questions included");',
  'assert($("#questionList").children.length===2,"Two skill groups");',
  'assert(!$("#questionList").children[0].open,"Groups collapsed by default");',
  '$("#questionSkillFilter").value="sql/database";renderQuestions();',
@@ -80,7 +89,14 @@ vm.runInContext([
  'assert($("#questionTitle").textContent.includes("Toàn bộ kho"),"All skills scope");',
  'assert($("#questionList").children.length>=43,"All skills accessible");',
  'assert($("#questionLibraryList").children.length===0,"No duplicated public archive");',
- '$("#questionSearch").value="INNER JOIN";renderQuestions();assert($("#questionList").children.length>=1,"Search includes public answers");'
+ '$("#questionSearch").value="INNER JOIN";renderQuestions();assert($("#questionList").children.length>=1,"Search includes public answers");',
+ '$("#questionSearch").value="";$("#questionScope").value="manager";$("#questionSkillFilter").value="";$("#targetExperience").value="1";renderQuestions();',
+ 'assert($("#questionTitle").textContent.includes("57 câu")&&$("#questionList").children.length===12,"All supplied questions independent of JD cohort");',
+ 'assert($("#questionList").children[0].children[0].textContent.startsWith("1. Tổng quan"),"Original section ordering");',
+ 'assert($("#questionList").children[11].children[0].textContent.startsWith("12. Case-based"),"Last section");',
+ '$("#questionSkillFilter").value="5";renderQuestions();assert($("#questionList").children.length===1&&$("#questionList").children[0].children.length===7,"Six API questions grouped");',
+ '$("#questionSearch").value="idempotency";renderQuestions();assert($("#questionList").children[0].children.length>=2,"Search supplied answers");',
+ 'const supplied=defaultQuestions.find(q=>q.id==="manager_manual_001");assert(!supplied.source&&supplied.sourceType==="manager","Provenance without internal URL");'
 ].join("\n"),ctx);
 """
         result=subprocess.run(["node","-e",harness,script,str(ROOT/"data/question-bank.json")],capture_output=True,text=True)
