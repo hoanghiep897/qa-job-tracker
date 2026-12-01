@@ -1,3 +1,13 @@
+## Shared question bank (December 2026)
+
+The public bank lives in `data/question-bank.json`: 301 original Vietnamese questions and suggested answers across all 43 skill labels in the 30 November 2026 snapshot, with seven questions per skill (four shared concepts and one each at foundation, applied, and advanced difficulty). Each supported experience bucket gets five questions per skill; overlapping questions are reused rather than duplicated. The assigned year bands are learning suggestions, not qualifications established by JD data. Each item links to a topic reference from the documentation reviewed during authoring; scenario answers and examples are original educational synthesis, not copied interview transcripts, official exam questions or certified answers.
+
+The website automatically loads the read-only public bank from its deployed JSON. It defaults to questions for skills in the chosen current Sheet experience cohort; select **Toàn bộ kho** to study all skills and levels even if the latest Sheet no longer contains them. Skill groups collapse by default; filter or search to open matching groups. Public questions can be copied to a private editable form. Existing browser-local personal questions and their import/export remain separate. The shared JSON can also be downloaded directly. A new skill appearing in a later Sheet snapshot is identified as missing from the curated bank; it does not receive fabricated questions automatically.
+
+Deploy both `index.html` and `data/question-bank.json` to Vercel. No changes to Google Sheet import, SQLite history, or the 06:50 ICT schedule.
+
+---
+
 # Current architecture: Google Sheet only + SQLite (November 2026)
 
 **Authoritative data source:** The owner-maintained spreadsheet in `config/google_sheet.json` (currently spreadsheet ID `1z32LC5lyYNif8tZpT99si1HlsiWHNFbUsfL6WJkNBzg`). External ATS crawlers, Playwright probes, and TechJobs diagnostics are **not scheduled, enabled or called** in the live collection pipeline. Their legacy code/documentation may remain for historical reference only; they are not a dashboard data source.
