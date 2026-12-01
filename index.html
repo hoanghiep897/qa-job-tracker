@@ -177,7 +177,7 @@ button{padding:10px 15px;border:0;border-radius:9px;background:#175caa;color:whi
 <h2 id="questionTitle">Bộ câu hỏi</h2>
 <p class="muted">Câu hỏi ôn luyện do bạn quản lý, không phải câu hỏi phỏng vấn được trích từ JD. Dữ liệu lưu riêng trên trình duyệt và tên miền này; xuất JSON để sao lưu hoặc chuyển máy.</p>
 <div class="question-controls"><div><label class="field" for="questionSkillFilter">Kỹ năng</label><select id="questionSkillFilter"><option value="">Tất cả kỹ năng</option></select></div><div><label class="field" for="questionSearch">Tìm trong câu hỏi và đáp án</label><input type="search" id="questionSearch" placeholder="Nhập từ khóa…"></div></div>
-<div class="question-actions"><button type="button" id="questionAdd">+ Thêm câu hỏi</button><button class="secondary" type="button" id="questionExamples">Thêm câu hỏi mẫu</button><button class="secondary" type="button" id="questionExport">Xuất JSON</button><label class="file-action" for="questionImport">Nhập JSON</label><input id="questionImport" type="file" accept=".json,application/json" class="visually-hidden"></div>
+<div class="question-actions"><button type="button" id="questionAdd">+ Thêm câu hỏi</button><button class="secondary" type="button" id="questionExamples">Thêm câu hỏi mẫu</button><button class="secondary" type="button" id="questionExport">Xuất JSON</button><input id="questionImport" type="file" accept=".json,application/json" class="visually-hidden"><label class="file-action" for="questionImport">Nhập JSON</label></div>
 <p id="questionStatus" class="muted" role="status" aria-live="polite"></p>
 <form id="questionForm" hidden>
 <h3 id="questionFormTitle">Thêm câu hỏi</h3>
@@ -188,7 +188,7 @@ button{padding:10px 15px;border:0;border-radius:9px;background:#175caa;color:whi
 <div class="question-actions"><button type="submit">Lưu câu hỏi</button><button type="button" class="secondary" id="questionCancel">Hủy</button></div>
 </form>
 <div id="questionList"></div>
-<details id="questionLibrary"><summary>Xem toàn bộ câu hỏi đã lưu (kể cả kỹ năng không còn trong Sheet)</summary><div id="questionLibraryList"></div></details>
+<details id="questionLibrary"><summary>Câu hỏi đã lưu ngoài nhóm hiện tại (kể cả kỹ năng không còn trong Sheet)</summary><div id="questionLibraryList"></div></details>
 </section></section>
 <footer>Dữ liệu được tổng hợp duy nhất từ Google Sheet do chủ dự án cập nhật, đồng bộ khoảng 06:50 mỗi ngày (giờ Việt Nam). SQLite lưu lịch sử, bảng hiển thị snapshot mới nhất. Không đại diện toàn bộ thị trường tuyển dụng.</footer>
 </main>
@@ -538,7 +538,7 @@ function renderQuestionGroups(container,items,empty){
  }
 }
 function renderQuestions(){
- const {label,jobs,ranking}=targetSkillData(),filter=$("#questionSkillFilter");
+ const {label,ranking}=targetSkillData(),filter=$("#questionSkillFilter");
  fillQuestionSelect(filter,ranking,filter.value,"Tất cả kỹ năng");
  const cohortQuestions=questionsForTarget(questions,label,ranking);
  const visible=questionsForTarget(questions,label,ranking,filter.value,$("#questionSearch").value);
