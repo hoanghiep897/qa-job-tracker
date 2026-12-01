@@ -80,6 +80,8 @@ button{padding:10px 15px;border:0;border-radius:9px;background:#175caa;color:whi
 .question-controls{display:grid;grid-template-columns:1fr 1fr;gap:14px}.question-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:14px 0}.question-actions button,.file-action{font-size:13px}.file-action{cursor:pointer;font-weight:650;background:#edf3fb;color:#205285;border-radius:9px;padding:10px 15px}.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.visually-hidden:focus+.file-action,.file-action:focus-visible{outline:2px solid #175caa}
 #questionForm{padding:18px;border:1px solid #d5e0ed;background:#f8fbff;border-radius:12px;margin:15px 0}#questionForm h3{margin-top:0;font-size:16px}#questionForm fieldset{margin:14px 0;border:1px solid #cbd5e1;border-radius:8px}#questionForm legend{font-size:12px;font-weight:600;color:#52657c}.q-levels{display:flex;gap:10px 16px;flex-wrap:wrap}.q-level{font-size:13px;display:flex;align-items:center;gap:4px}.q-level input{accent-color:#175caa}textarea,input[type=search]{width:100%;border:1px solid #cbd5e1;border-radius:9px;padding:10px;font:inherit;font-size:14px;background:white}textarea{resize:vertical;margin-bottom:12px}.question-group{margin-top:20px}.question-group h3{font-size:15px;margin:0 0 8px}.question-item{border-bottom:1px solid #e1e7ef;padding:4px 0}.question-item summary{color:#172332;white-space:pre-wrap;overflow-wrap:anywhere}.q-answer{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65;font-size:14px}.q-meta{font-size:12px;color:#607083}.q-row-actions{display:flex;gap:8px;padding-bottom:10px}.q-row-actions button{font-size:12px;padding:7px 10px}#questionLibrary{margin-top:24px;border-top:1px solid #e1e7ef}
 @media(max-width:580px){.upskill-control>div:first-child{flex:1 1 100%}.upskill-modes button{flex:1 1 auto;font-size:12px}.question-controls{grid-template-columns:1fr}.skill-line{grid-template-columns:minmax(85px,1fr) minmax(35px,.55fr) auto;gap:7px}.skill-line small{font-size:11px}}
+.bank-download,.q-source{text-decoration:none}.q-source{display:inline-block;color:#175caa;font-size:13px;margin:0 0 10px;text-decoration:underline}.question-controls{grid-template-columns:repeat(3,minmax(0,1fr))}.question-actions .file-action{display:inline-block}.q-meta{overflow-wrap:anywhere}@media(max-width:700px){.question-controls{grid-template-columns:1fr}}
+.question-group{margin-top:9px;padding:0 12px;border:1px solid #e1e7ef;border-radius:9px}.question-group-title{cursor:pointer;font-size:14px;font-weight:650;color:#24557d;padding:13px 0}.question-group[open]{padding-bottom:8px}.question-group .question-item:last-child{border-bottom:0}
 </style></head>
 <body><header><h1>QA Job Tracker <span style="font-weight:400;color:#7cc7fe">/ Market Insights</span></h1><p>Phân tích JD QA · Automation · SDET — miễn phí, không cần đăng nhập</p></header>
 <main>
@@ -175,10 +177,10 @@ button{padding:10px 15px;border:0;border-radius:9px;background:#175caa;color:whi
 </section></section>
 <section id="upskill-questions" class="card section" hidden>
 <h2 id="questionTitle">Bộ câu hỏi</h2>
-<p class="muted">Câu hỏi ôn luyện do bạn quản lý, không phải câu hỏi phỏng vấn được trích từ JD. Dữ liệu lưu riêng trên trình duyệt và tên miền này; xuất JSON để sao lưu hoặc chuyển máy.</p>
-<div class="question-controls"><div><label class="field" for="questionSkillFilter">Kỹ năng</label><select id="questionSkillFilter"><option value="">Tất cả kỹ năng</option></select></div><div><label class="field" for="questionSearch">Tìm trong câu hỏi và đáp án</label><input type="search" id="questionSearch" placeholder="Nhập từ khóa…"></div></div>
-<div class="question-actions"><button type="button" id="questionAdd">+ Thêm câu hỏi</button><button class="secondary" type="button" id="questionExamples">Thêm câu hỏi mẫu</button><button class="secondary" type="button" id="questionExport">Xuất JSON</button><input id="questionImport" type="file" accept=".json,application/json" class="visually-hidden"><label class="file-action" for="questionImport">Nhập JSON</label></div>
-<p id="questionStatus" class="muted" role="status" aria-live="polite"></p>
+<p class="muted">Kho câu hỏi chung được biên soạn từ chủ đề trong tài liệu tham khảo, không phải câu hỏi phỏng vấn được trích từ JD. Mỗi mốc năm là gợi ý độ khó. Câu hỏi tự thêm hoặc bản sao cá nhân chỉ lưu trên trình duyệt này.</p>
+<div class="question-controls"><div><label class="field" for="questionScope">Phạm vi ôn luyện</label><select id="questionScope"><option value="cohort">Kỹ năng trong nhóm JD đang chọn</option><option value="all">Toàn bộ kho — mọi kỹ năng và mốc</option></select></div><div><label class="field" for="questionSkillFilter">Kỹ năng</label><select id="questionSkillFilter"><option value="">Tất cả kỹ năng</option></select></div><div><label class="field" for="questionSearch">Tìm trong câu hỏi và đáp án</label><input type="search" id="questionSearch" placeholder="Nhập từ khóa…"></div></div>
+<div class="question-actions"><button type="button" id="questionAdd">+ Thêm câu hỏi</button><a class="file-action bank-download" href="data/question-bank.json" download="qa-job-tracker-question-bank.json">Tải kho chung JSON</a><button class="secondary" type="button" id="questionExport">Xuất câu cá nhân</button><input id="questionImport" type="file" accept=".json,application/json" class="visually-hidden"><label class="file-action" for="questionImport">Nhập JSON</label></div>
+<p id="bankStatus" class="insight-note" role="status">Đang tải kho câu hỏi chung…</p><p id="questionStatus" class="muted" role="status" aria-live="polite"></p>
 <form id="questionForm" hidden>
 <h3 id="questionFormTitle">Thêm câu hỏi</h3>
 <label class="field" for="questionSkill">Kỹ năng</label><select id="questionSkill" required></select>
@@ -410,7 +412,7 @@ function renderSkillGapAndRoadmap(){
 const Q_LEVELS=["1 năm","2 năm","3 năm","4 năm","5 năm","6 năm","Trên 5 năm","Entry Level","Intermediate","Expert"];
 const Q_KEY="qa_job_tracker_question_bank_v1";
 const Q_MAX=2000;
-let questions=[],qStorageError="",editingQuestionId=null,upskillMode="skills";
+let questions=[],defaultQuestions=[],bankLoadState="loading",qStorageError="",editingQuestionId=null,upskillMode="skills";
 function qKey(value){return String(value||"").trim().replace(/\s+/g," ").toLocaleLowerCase("vi-VN")}
 function makeNode(tag,value,cls){
  const el=document.createElement(tag);if(value!==undefined)el.textContent=value;if(cls)el.className=cls;return el;
@@ -474,7 +476,7 @@ function renderSkillOverview(){
    bar.style.display="block";bar.style.width=percent(item.count,jobs.length)+"%";track.append(bar);
    btn.append(name,track,makeNode("small",item.count+"/"+jobs.length+" JD · "+percent(item.count,jobs.length)+"%"));
    btn.setAttribute("aria-label","Xem câu hỏi về "+item.name);
-   btn.addEventListener("click",()=>{setUpskillMode("questions");$("#questionSkillFilter").value=item.key;renderQuestions();$("#questionSkillFilter").focus()});
+   btn.addEventListener("click",()=>{$("#questionScope").value="cohort";setUpskillMode("questions");$("#questionSkillFilter").value=item.key;renderQuestions();$("#questionSkillFilter").focus()});
    section.append(btn);
   }groups.append(section);
  }
@@ -509,11 +511,18 @@ function fillQuestionSelect(el,items,selected,placeholder){
 }
 function questionSkillOptions(){
  const map=new Map(skillFrequency(all).map(x=>[x.key,x.name]));
- for(const q of questions)if(!map.has(qKey(q.skill)))map.set(qKey(q.skill),q.skill);
+ for(const q of [...defaultQuestions,...questions])if(!map.has(qKey(q.skill)))map.set(qKey(q.skill),q.skill);
  return [...map].map(([key,name])=>({key,name})).sort((a,b)=>a.name.localeCompare(b.name,"vi"));
 }
 function questionItem(q){
  const detail=makeNode("details",undefined,"question-item");
+ if(q.builtin){
+   detail.append(makeNode("summary",q.question),makeNode("p",q.answer,"q-answer"),makeNode("p","Kho chung · "+q.difficulty+" · "+q.levels.join(" · "),"q-meta"));
+   const link=makeNode("a","Tài liệu tham khảo theo chủ đề","q-source");link.href=q.source;link.target="_blank";link.rel="noopener noreferrer";
+   const actions=makeNode("div",undefined,"q-row-actions"),copy=makeNode("button","Sao chép để chỉnh sửa","secondary");copy.type="button";
+   copy.addEventListener("click",()=>{openQuestionForm({...q,id:null});$("#questionFormTitle").textContent="Tạo bản sao cá nhân";$("#questionStatus").textContent="Bản gốc trong kho chung không thay đổi."});
+   actions.append(copy);detail.append(link,actions);return detail;
+ }
  detail.append(makeNode("summary",q.question),makeNode("p",q.answer,"q-answer"),makeNode("p",q.levels.join(" · ")+(q.sample?" · Câu mẫu":" · Câu tự thêm"),"q-meta"));
  const actions=makeNode("div",undefined,"q-row-actions"),edit=makeNode("button","Sửa","secondary"),del=makeNode("button","Xóa","secondary");
  edit.type=del.type="button";
@@ -527,26 +536,53 @@ function questionItem(q){
  });
  actions.append(edit,del);detail.append(actions);return detail;
 }
-function renderQuestionGroups(container,items,empty){
+function renderQuestionGroups(container,items,empty,{expand=false}={}){
  container.replaceChildren();if(!items.length){container.textContent=empty;return}
  const groups=new Map();
  for(const q of items){const key=qKey(q.skill);if(!groups.has(key))groups.set(key,{name:q.skill,items:[]});groups.get(key).items.push(q)}
  for(const group of [...groups.values()].sort((a,b)=>a.name.localeCompare(b.name,"vi"))){
-   const section=makeNode("section",undefined,"question-group");
-   section.append(makeNode("h3",group.name+" · "+group.items.length+" câu"));
+   const section=makeNode("details",undefined,"question-group");section.open=expand;
+   section.append(makeNode("summary",group.name+" · "+group.items.length+" câu","question-group-title"));
    for(const q of group.items)section.append(questionItem(q));container.append(section);
  }
 }
 function renderQuestions(){
- const {label,ranking}=targetSkillData(),filter=$("#questionSkillFilter");
- fillQuestionSelect(filter,ranking,filter.value,"Tất cả kỹ năng");
- const cohortQuestions=questionsForTarget(questions,label,ranking);
- const visible=questionsForTarget(questions,label,ranking,filter.value,$("#questionSearch").value);
- $("#questionTitle").textContent="Bộ câu hỏi · "+label+" · "+ranking.length+" kỹ năng ("+cohortQuestions.length+" câu)";
- renderQuestionGroups($("#questionList"),visible,"Chưa có câu hỏi phù hợp. Bạn có thể tự thêm hoặc chọn câu hỏi mẫu.");
- // Keep stored questions manageable even if a later Sheet no longer mentions their skill.
- renderQuestionGroups($("#questionLibraryList"),questions.filter(q=>!cohortQuestions.some(x=>x.id===q.id)),"Mọi câu hỏi đã lưu đều thuộc nhóm đang xem.");
+ const {label,ranking}=targetSkillData(),filter=$("#questionSkillFilter"),whole=$("#questionScope").value==="all";
+ const library=[...defaultQuestions,...questions];
+ const options=whole?questionSkillOptions():ranking;
+ fillQuestionSelect(filter,options,filter.value,"Tất cả kỹ năng");
+ const cohortQuestions=whole?library:questionsForTarget(library,label,ranking);
+ const term=qKey($("#questionSearch").value);
+ const visible=cohortQuestions.filter(q=>(!filter.value||qKey(q.skill)===filter.value)&&(!term||qKey(q.skill+" "+q.question+" "+q.answer).includes(term)));
+ $("#questionTitle").textContent="Bộ câu hỏi · "+(whole?"Toàn bộ kho":label)+" · "+options.length+" kỹ năng ("+cohortQuestions.length+" câu)";
+ const covered=new Set(defaultQuestions.map(q=>qKey(q.skill)));
+ const missing=ranking.filter(x=>!covered.has(x.key));
+ $("#bankStatus").textContent=bankLoadState==="ready"
+   ?"Kho chung: "+defaultQuestions.length+" câu · "+covered.size+" kỹ năng · "+questions.length+" câu cá nhân"+
+     (!whole&&missing.length?" · "+missing.length+" kỹ năng mới chưa có câu mặc định: "+missing.map(x=>x.name).join(", "):"")
+   :bankLoadState==="error"?"Chưa tải được kho chung. Hãy tải lại trang; câu cá nhân vẫn có thể dùng.":"Đang tải kho câu hỏi chung…";
+ renderQuestionGroups($("#questionList"),visible,"Chưa có câu hỏi phù hợp. Hãy đổi bộ lọc hoặc tự thêm.",{expand:Boolean(filter.value||term)});
+ // Archive only personal questions, never duplicate the entire public bank.
+ renderQuestionGroups($("#questionLibraryList"),questions.filter(q=>!cohortQuestions.some(x=>x.id===q.id)),"Không có câu cá nhân ngoài nhóm đang xem.");
  if(qStorageError)$("#questionStatus").textContent=qStorageError;
+}
+function parseDefaultBank(raw){
+ const parsed=JSON.parse(raw),items=parseQuestionFile(raw),meta=parsed.questions;
+ return items.map((q,i)=>{
+   const source=String(meta[i].source||"");let url;
+   try{url=new URL(source)}catch(e){throw Error("Invalid source URL")}
+   if(url.protocol!=="https:")throw Error("Invalid source protocol");
+   if(!["Kiến thức chung","Nền tảng","Thực hành","Nâng cao"].includes(meta[i].difficulty))throw Error("Invalid difficulty");
+   return {...q,builtin:true,source:url.href,difficulty:meta[i].difficulty};
+ });
+}
+async function loadDefaultQuestions(){
+ try{
+   const response=await fetch("data/question-bank.json",{cache:"no-cache"});
+   if(!response.ok)throw Error("HTTP "+response.status);
+   defaultQuestions=parseDefaultBank(await response.text());bankLoadState="ready";
+ }catch(e){console.warn("Cannot load shared question bank",e);bankLoadState="error"}
+ if(upskillMode==="questions")renderQuestions();
 }
 function setUpskillMode(mode){
  if(!["skills","gap","questions"].includes(mode))mode="skills";
@@ -782,7 +818,7 @@ $("#questionSearch").addEventListener("input",renderQuestions);
 $("#questionAdd").addEventListener("click",()=>openQuestionForm());
 $("#questionCancel").addEventListener("click",closeQuestionForm);
 $("#questionForm").addEventListener("submit",saveQuestion);
-$("#questionExamples").addEventListener("click",addQuestionExamples);
+$("#questionScope").addEventListener("change",renderQuestions);
 $("#questionExport").addEventListener("click",exportQuestions);
 $("#questionImport").addEventListener("change",importQuestions);
 $("#clearChartFilters").addEventListener("click",()=>{selectedSkill="";$("#role").value="";render();$("#clearChartFilters").blur()});$("#location").addEventListener("change",render);$("#region").addEventListener("change",render);$("#age").addEventListener("change",render);
@@ -827,5 +863,5 @@ async function loadPublishedJobs(){
 
   }catch(err){console.warn("Cannot read published Sheet snapshot:",err);$("#notice").style.display="block";$("#notice").textContent="Không thể tải dữ liệu Google Sheet. "+err.message;}
 }
-loadPublishedJobs();
+loadPublishedJobs();loadDefaultQuestions();
 </script></body></html>
