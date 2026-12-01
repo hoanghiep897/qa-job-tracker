@@ -70,6 +70,16 @@ button{padding:10px 15px;border:0;border-radius:9px;background:#175caa;color:whi
 .welcome-count{border-right:0;border-bottom:1px solid #dce6f0;padding-bottom:13px;flex-direction:row;align-items:center}
 .welcome-count strong{font-size:38px}.advanced-grid{grid-template-columns:1fr}}
 
+
+.upskill-control{display:flex;align-items:end;gap:16px;flex-wrap:wrap}.upskill-control>div:first-child{min-width:180px;flex:0 1 260px}
+.upskill-modes{display:flex;gap:7px;flex-wrap:wrap;flex:1}.upskill-modes button{background:#edf3fb;color:#24557d}.upskill-modes button[aria-pressed=true]{background:#175caa;color:white}
+#upskill-skills[hidden],#upskill-gap[hidden],#upskill-questions[hidden],#questionForm[hidden]{display:none!important}
+.skill-band{margin:18px 0}.skill-band h3{font-size:14px;margin:0 0 7px}.skill-line{display:grid;grid-template-columns:minmax(120px,1.2fr) minmax(65px,1fr) auto;align-items:center;gap:12px;border-bottom:1px solid #edf0f4;width:100%;background:transparent;color:#263e55;text-align:left;border-radius:0;padding:11px 6px;font-size:13px;font-weight:500}.skill-line:hover{background:#eff6ff}.skill-line .track{height:8px}.skill-line .bar{background:#4c82b6}.skill-line small{white-space:nowrap;font-variant-numeric:tabular-nums}.skill-line span:first-child{overflow-wrap:anywhere}
+.matrix-table{min-width:670px}.matrix-table td:not(:first-child),.matrix-table th:not(:first-child){text-align:center;white-space:nowrap;font-variant-numeric:tabular-nums}.matrix-table th:first-child{min-width:160px}
+#skillMatrix summary,#questionLibrary summary,.question-item summary{cursor:pointer;padding:12px 0;font-size:14px;font-weight:650;color:#24557d}
+.question-controls{display:grid;grid-template-columns:1fr 1fr;gap:14px}.question-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:14px 0}.question-actions button,.file-action{font-size:13px}.file-action{cursor:pointer;font-weight:650;background:#edf3fb;color:#205285;border-radius:9px;padding:10px 15px}.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.visually-hidden:focus+.file-action,.file-action:focus-visible{outline:2px solid #175caa}
+#questionForm{padding:18px;border:1px solid #d5e0ed;background:#f8fbff;border-radius:12px;margin:15px 0}#questionForm h3{margin-top:0;font-size:16px}#questionForm fieldset{margin:14px 0;border:1px solid #cbd5e1;border-radius:8px}#questionForm legend{font-size:12px;font-weight:600;color:#52657c}.q-levels{display:flex;gap:10px 16px;flex-wrap:wrap}.q-level{font-size:13px;display:flex;align-items:center;gap:4px}.q-level input{accent-color:#175caa}textarea,input[type=search]{width:100%;border:1px solid #cbd5e1;border-radius:9px;padding:10px;font:inherit;font-size:14px;background:white}textarea{resize:vertical;margin-bottom:12px}.question-group{margin-top:20px}.question-group h3{font-size:15px;margin:0 0 8px}.question-item{border-bottom:1px solid #e1e7ef;padding:4px 0}.question-item summary{color:#172332;white-space:pre-wrap;overflow-wrap:anywhere}.q-answer{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65;font-size:14px}.q-meta{font-size:12px;color:#607083}.q-row-actions{display:flex;gap:8px;padding-bottom:10px}.q-row-actions button{font-size:12px;padding:7px 10px}#questionLibrary{margin-top:24px;border-top:1px solid #e1e7ef}
+@media(max-width:580px){.upskill-control>div:first-child{flex:1 1 100%}.upskill-modes button{flex:1 1 auto;font-size:12px}.question-controls{grid-template-columns:1fr}.skill-line{grid-template-columns:minmax(85px,1fr) minmax(35px,.55fr) auto;gap:7px}.skill-line small{font-size:11px}}
 </style></head>
 <body><header><h1>QA Job Tracker <span style="font-weight:400;color:#7cc7fe">/ Market Insights</span></h1><p>Phân tích JD QA · Automation · SDET — miễn phí, không cần đăng nhập</p></header>
 <main>
@@ -141,27 +151,45 @@ button{padding:10px 15px;border:0;border-radius:9px;background:#175caa;color:whi
 <div><label class="field" for="compareB">Nhóm thứ hai</label><select id="compareB"><option value="5">5 năm</option><option value="3">3 năm</option><option value="4">4 năm</option><option value="6">6 năm</option><option value="2">2 năm</option><option value="1">1 năm</option><option value="over5">Trên 5 năm</option><option value="entry">Entry Level</option><option value="intermediate">Intermediate</option><option value="expert">Expert</option></select></div>
 </div>
 <p id="compareSummary" class="insight-note" aria-live="polite"></p>
+<div id="compareGrowth" class="insight-note"></div>
 <div class="scroll"><table class="compare-table"><thead><tr><th>Kỹ năng ghi trong JD</th><th id="compareHeadA">Nhóm 1</th><th id="compareHeadB">Nhóm 2</th><th>Chênh lệch tỷ lệ</th></tr></thead><tbody id="compareRows"></tbody></table></div>
 <p class="muted">Mẫu nhỏ (dưới 5 JD) chỉ mang tính tham khảo. “Trên 5 năm” và các level bằng chữ không được tự quy đổi thành 6 năm hay một số năm cụ thể. Sự chênh lệch không chứng minh kỹ năng là yêu cầu bắt buộc.</p>
 </section>
+<section class="card section"><h2>So sánh toàn bộ kỹ năng từ 1–6 năm</h2><p class="muted">Màu đậm hơn = tỷ lệ xuất hiện cao hơn. Dấu — là nhóm chưa có JD; 0% là nhóm có JD nhưng không ghi kỹ năng đó. Nhóm ít mẫu được đánh dấu (*).</p><details id="skillMatrix"><summary>Xem bảng heatmap kỹ năng</summary><div class="scroll"><table class="matrix-table"><thead><tr><th>Kỹ năng</th><th id="matrixHead1">1 năm</th><th id="matrixHead2">2 năm</th><th id="matrixHead3">3 năm</th><th id="matrixHead4">4 năm</th><th id="matrixHead5">5 năm</th><th id="matrixHead6">6 năm</th></tr></thead><tbody id="matrixRows"></tbody></table></div><p class="muted">* Dưới 5 JD: chỉ tham khảo. Các nhóm chữ, khoảng năm và Trên 5 năm không được gán vào cột số năm.</p></details></section>
 </section>
 <section class="view-panel" id="view-roadmap" role="tabpanel" aria-labelledby="tab-roadmap" hidden>
-<div class="view-heading"><h2>Định hướng upskill của bạn</h2><p>Chọn nhóm kinh nghiệm mục tiêu, tự đánh giá kỹ năng rồi xem gợi ý luyện tập.</p></div>
-<section class="panels section" id="careerDevelopment">
-<div class="card">
-<h2>My Skill Gap — đối chiếu với JD</h2>
+<div class="view-heading"><h2>Kỹ năng &amp; ôn luyện theo kinh nghiệm</h2><p>Chọn mốc kinh nghiệm, xem toàn bộ kỹ năng trong JD và luyện tập theo mục tiêu.</p></div>
+<section class="card upskill-control">
 <div><label class="field" for="targetExperience">Nhóm kinh nghiệm mục tiêu</label><select id="targetExperience"><option value="5">5 năm</option><option value="3">3 năm</option><option value="4">4 năm</option><option value="6">6 năm</option><option value="2">2 năm</option><option value="1">1 năm</option><option value="over5">Trên 5 năm</option><option value="entry">Entry Level</option><option value="intermediate">Intermediate</option><option value="expert">Expert</option></select></div>
-<p class="muted">Đánh dấu kỹ năng bạn tự đánh giá đã biết. Kỹ năng chưa đánh dấu chỉ là mục nên tự kiểm tra, không có nghĩa bạn chưa biết. Lựa chọn được lưu cục bộ trong trình duyệt này, không gửi lên máy chủ.</p>
-<div id="gapSummary" class="insight-note" aria-live="polite"></div>
-<div id="gapList" class="skill-checklist"></div>
-</div>
-<div class="card">
-<h2>Lộ trình upskill 30 / 60 / 90 ngày</h2>
-<p class="muted">Gợi ý hoạt động học và thực hành từ những kỹ năng phổ biến bạn chưa đánh dấu đã biết. Đây <strong>không phải</strong> trách nhiệm hoặc trình độ mà JD đã xác nhận.</p>
-<div id="roadmap" class="roadmap" aria-live="polite"></div>
-</div>
+<div class="upskill-modes" aria-label="Chế độ upskill"><button type="button" id="mode-skills" aria-pressed="true">Kỹ năng theo kinh nghiệm</button><button type="button" id="mode-gap" aria-pressed="false">Skill Gap &amp; lộ trình</button><button type="button" id="mode-questions" aria-pressed="false">Bộ câu hỏi</button></div>
 </section>
+<section id="upskill-skills" class="card section">
+<h2>Toàn bộ kỹ năng trong nhóm</h2><p id="skillOverviewSummary" class="insight-note" aria-live="polite"></p>
+<p class="muted">Tỷ lệ = số JD có ghi kỹ năng / tổng JD của nhóm. Mức phổ biến không đồng nghĩa với bắt buộc hay tùy chọn. Bấm kỹ năng để mở câu hỏi tương ứng.</p>
+<div id="skillOverviewGroups"></div>
 </section>
+<section id="upskill-gap" hidden>
+<section class="panels section" id="careerDevelopment">
+<div class="card"><h2>My Skill Gap — đối chiếu với JD</h2><p class="muted">Đánh dấu kỹ năng đã biết. Lựa chọn chỉ lưu trên trình duyệt; chưa đánh dấu không có nghĩa là chưa biết.</p><div id="gapSummary" class="insight-note" aria-live="polite"></div><div id="gapList" class="skill-checklist"></div></div>
+<div class="card"><h2>Lộ trình upskill 30 / 60 / 90 ngày</h2><p class="muted">Gợi ý thực hành, không phải trách nhiệm hay trình độ đã được JD xác nhận.</p><div id="roadmap" class="roadmap" aria-live="polite"></div></div>
+</section></section>
+<section id="upskill-questions" class="card section" hidden>
+<h2 id="questionTitle">Bộ câu hỏi</h2>
+<p class="muted">Câu hỏi ôn luyện do bạn quản lý, không phải câu hỏi phỏng vấn được trích từ JD. Dữ liệu lưu riêng trên trình duyệt và tên miền này; xuất JSON để sao lưu hoặc chuyển máy.</p>
+<div class="question-controls"><div><label class="field" for="questionSkillFilter">Kỹ năng</label><select id="questionSkillFilter"><option value="">Tất cả kỹ năng</option></select></div><div><label class="field" for="questionSearch">Tìm trong câu hỏi và đáp án</label><input type="search" id="questionSearch" placeholder="Nhập từ khóa…"></div></div>
+<div class="question-actions"><button type="button" id="questionAdd">+ Thêm câu hỏi</button><button class="secondary" type="button" id="questionExamples">Thêm câu hỏi mẫu</button><button class="secondary" type="button" id="questionExport">Xuất JSON</button><input id="questionImport" type="file" accept=".json,application/json" class="visually-hidden"><label class="file-action" for="questionImport">Nhập JSON</label></div>
+<p id="questionStatus" class="muted" role="status" aria-live="polite"></p>
+<form id="questionForm" hidden>
+<h3 id="questionFormTitle">Thêm câu hỏi</h3>
+<label class="field" for="questionSkill">Kỹ năng</label><select id="questionSkill" required></select>
+<fieldset><legend>Áp dụng cho nhóm kinh nghiệm (chọn nhiều)</legend><div class="q-levels"><label class="q-level"><input type="checkbox" id="qLevel0" value="1 năm"> 1 năm</label><label class="q-level"><input type="checkbox" id="qLevel1" value="2 năm"> 2 năm</label><label class="q-level"><input type="checkbox" id="qLevel2" value="3 năm"> 3 năm</label><label class="q-level"><input type="checkbox" id="qLevel3" value="4 năm"> 4 năm</label><label class="q-level"><input type="checkbox" id="qLevel4" value="5 năm"> 5 năm</label><label class="q-level"><input type="checkbox" id="qLevel5" value="6 năm"> 6 năm</label><label class="q-level"><input type="checkbox" id="qLevel6" value="Trên 5 năm"> Trên 5 năm</label><label class="q-level"><input type="checkbox" id="qLevel7" value="Entry Level"> Entry Level</label><label class="q-level"><input type="checkbox" id="qLevel8" value="Intermediate"> Intermediate</label><label class="q-level"><input type="checkbox" id="qLevel9" value="Expert"> Expert</label></div></fieldset>
+<label class="field" for="questionText">Câu hỏi</label><textarea id="questionText" required maxlength="2000" rows="3"></textarea>
+<label class="field" for="questionAnswer">Đáp án / ghi chú của bạn</label><textarea id="questionAnswer" required maxlength="12000" rows="5"></textarea>
+<div class="question-actions"><button type="submit">Lưu câu hỏi</button><button type="button" class="secondary" id="questionCancel">Hủy</button></div>
+</form>
+<div id="questionList"></div>
+<details id="questionLibrary"><summary>Câu hỏi đã lưu ngoài nhóm hiện tại (kể cả kỹ năng không còn trong Sheet)</summary><div id="questionLibraryList"></div></details>
+</section></section>
 <footer>Dữ liệu được tổng hợp duy nhất từ Google Sheet do chủ dự án cập nhật, đồng bộ khoảng 06:50 mỗi ngày (giờ Việt Nam). SQLite lưu lịch sử, bảng hiển thị snapshot mới nhất. Không đại diện toàn bộ thị trường tuyển dụng.</footer>
 </main>
 <script>
@@ -279,7 +307,7 @@ function renderComparison(){
  summary.textContent=labelA+": "+a.length+" JD · "+labelB+": "+b.length+" JD"+
    (a.length<5||b.length<5?" · Lưu ý: ít nhất một nhóm dưới 5 JD, không đủ mẫu để kết luận xu hướng.":"")+
    (first===second?" · Hãy chọn hai nhóm khác nhau để so sánh.":"");
- const body=$("#compareRows");body.replaceChildren();
+ const body=$("#compareRows");body.replaceChildren();$("#compareGrowth").textContent="";
  if(first===second||!a.length||!b.length){
    const tr=document.createElement("tr"),td=document.createElement("td");
    td.colSpan=4;td.textContent=first===second?"Vui lòng chọn hai nhóm kinh nghiệm khác nhau.":"Chưa đủ JD của cả hai nhóm trong phạm vi lọc này.";
@@ -292,7 +320,9 @@ function renderComparison(){
    const x=freqA.get(key),y=freqB.get(key);
    return {name:(y||x).name,a:x?.count||0,b:y?.count||0};
  }).sort((x,y)=>y.b-x.b||y.a-x.a||x.name.localeCompare(y.name,"vi"));
- for(const item of rows.slice(0,25)){
+ const increases=rows.filter(x=>x.b/b.length>x.a/a.length).sort((x,y)=>(y.b/b.length-y.a/a.length)-(x.b/b.length-x.a/a.length)).slice(0,5);
+ $("#compareGrowth").textContent=increases.length?"Kỹ năng xuất hiện nhiều hơn ở nhóm "+labelB+": "+increases.map(x=>x.name+" ("+percent(x.a,a.length)+"% → "+percent(x.b,b.length)+"%)").join(" · ")+". Đây là chênh lệch trong mẫu, không phải điều kiện thăng cấp.":"Không có kỹ năng nào có tỷ lệ cao hơn trong nhóm thứ hai.";
+ for(const item of rows){
    const tr=document.createElement("tr");
    const rateA=percent(item.a,a.length),rateB=percent(item.b,b.length);
    const diff=Math.round((rateB-rateA)*10)/10;
@@ -324,7 +354,7 @@ function renderSkillGapAndRoadmap(){
  const target=$("#targetExperience").value||"5";
  const jobs=comparisonBaseJobs().filter(job=>experienceGroup(job.experience_text)===target);
  const ranking=skillFrequency(jobs);
- const listed=ranking.slice(0,25);
+ const listed=ranking;
  const summary=$("#gapSummary"),list=$("#gapList"),roadmap=$("#roadmap");
  list.replaceChildren();roadmap.replaceChildren();
  const label=EXPERIENCE_LABELS[target]||target;
@@ -335,7 +365,7 @@ function renderSkillGapAndRoadmap(){
  const marked=listed.filter(x=>knownSkills.has(x.key)).length;
  summary.textContent="Nhóm "+label+": "+jobs.length+" JD · "+marked+"/"+listed.length+
    " kỹ năng phổ biến đã tự đánh dấu biết."+
-   (ranking.length>25?" Hiển thị 25/"+ranking.length+" kỹ năng xuất hiện nhiều nhất.":"")+
+   
    (jobs.length<5?" Mẫu nhỏ, chỉ dùng để tham khảo.":"");
  for(const entry of listed){
    const labelEl=document.createElement("label");labelEl.className="gap-option";
@@ -375,7 +405,217 @@ function renderSkillGapAndRoadmap(){
    section.append(heading,note,ol);roadmap.append(section);
  }
 }
-function renderCareerInsights(){renderComparison();renderSkillGapAndRoadmap();}
+
+/* Upskill knowledge and local question bank. No new data source or server writes. */
+const Q_LEVELS=["1 năm","2 năm","3 năm","4 năm","5 năm","6 năm","Trên 5 năm","Entry Level","Intermediate","Expert"];
+const Q_KEY="qa_job_tracker_question_bank_v1";
+const Q_MAX=2000;
+let questions=[],qStorageError="",editingQuestionId=null,upskillMode="skills";
+function qKey(value){return String(value||"").trim().replace(/\s+/g," ").toLocaleLowerCase("vi-VN")}
+function makeNode(tag,value,cls){
+ const el=document.createElement(tag);if(value!==undefined)el.textContent=value;if(cls)el.className=cls;return el;
+}
+function validateQuestion(value){
+ if(!value||typeof value!=="object"||Array.isArray(value))return null;
+ const {id,skill,levels,question,answer,createdAt}=value;
+ if(typeof id!=="string"||!id.trim()||id.length>150||typeof skill!=="string"||!skill.trim()||skill.length>200||
+ !Array.isArray(levels)||!levels.length||levels.some(x=>!Q_LEVELS.includes(x))||
+ typeof question!=="string"||!question.trim()||question.length>2000||
+ typeof answer!=="string"||!answer.trim()||answer.length>12000||
+ typeof createdAt!=="string"||!/^\d{4}-\d{2}-\d{2}$/.test(createdAt))return null;
+ return {id:id.trim(),skill:skill.trim().replace(/\s+/g," "),levels:[...new Set(levels)],question:question.trim(),answer:answer.trim(),createdAt,...(value.sample===true?{sample:true}:{})};
+}
+function parseQuestionFile(raw){
+ const parsed=JSON.parse(raw);
+ const rows=Array.isArray(parsed)?parsed:(parsed&&parsed.version===1&&Array.isArray(parsed.questions)?parsed.questions:null);
+ if(!rows||rows.length>Q_MAX)throw Error("JSON không đúng định dạng hoặc vượt quá 2.000 câu hỏi.");
+ const items=rows.map(validateQuestion);
+ if(items.some(x=>!x))throw Error("Có câu hỏi thiếu hoặc sai thông tin. Không nhập dữ liệu nào.");
+ if(new Set(items.map(x=>x.id)).size!==items.length)throw Error("Có ID trùng trong file. Không nhập dữ liệu nào.");
+ return items;
+}
+try{
+ if(typeof localStorage!=="undefined"){
+   const raw=localStorage.getItem(Q_KEY);
+   if(raw)questions=parseQuestionFile(raw);
+ }
+}catch(e){qStorageError="Không đọc được kho câu hỏi cũ. Hãy sao lưu dữ liệu trình duyệt trước khi ghi đè.";console.warn(e)}
+function commitQuestions(next){
+ if(qStorageError){$("#questionStatus").textContent=qStorageError;return false}
+ try{if(typeof localStorage==="undefined")throw Error("storage unavailable");
+   localStorage.setItem(Q_KEY,JSON.stringify({version:1,questions:next}));
+ }catch(e){$("#questionStatus").textContent="Không lưu được câu hỏi trên trình duyệt. Hãy kiểm tra dung lượng hoặc quyền lưu trữ.";return false}
+ questions=next;return true;
+}
+function targetSkillData(){
+ const target=$("#targetExperience").value||"5";
+ const jobs=all.filter(j=>experienceGroup(j.experience_text)===target);
+ return {target,label:EXPERIENCE_LABELS[target]||target,jobs,ranking:skillFrequency(jobs)};
+}
+function skillBand(count,total){
+ const p=total?count/total:0;return p>=.7?0:p>=.4?1:2;
+}
+function renderSkillOverview(){
+ const {label,jobs,ranking}=targetSkillData();
+ $("#skillOverviewSummary").textContent=label+" · "+jobs.length+" JD · "+ranking.length+" kỹ năng"+
+ (jobs.length<5?" · Mẫu dưới 5 JD: chỉ tham khảo.":"")+
+ (jobs.length? " · "+jobs.filter(j=>Array.isArray(j.skills)&&j.skills.length).length+"/"+jobs.length+" JD có thông tin kỹ năng.":"");
+ const groups=$("#skillOverviewGroups");groups.replaceChildren();
+ if(!ranking.length){groups.textContent="Chưa có kỹ năng trong nhóm này.";return}
+ const names=["Rất phổ biến (≥ 70%)","Khá phổ biến (40–<70%)","Ít phổ biến (<40%)"];
+ for(let i=0;i<3;i++){
+  const entries=ranking.filter(x=>skillBand(x.count,jobs.length)===i);
+  if(!entries.length)continue;
+  const section=makeNode("section",undefined,"skill-band");
+  section.append(makeNode("h3",names[i]+" · "+entries.length+" kỹ năng"));
+  for(const item of entries){
+   const btn=makeNode("button",undefined,"skill-line");btn.type="button";
+   const name=makeNode("span",item.name),track=makeNode("span",undefined,"track"),bar=makeNode("span",undefined,"bar");
+   bar.style.display="block";bar.style.width=percent(item.count,jobs.length)+"%";track.append(bar);
+   btn.append(name,track,makeNode("small",item.count+"/"+jobs.length+" JD · "+percent(item.count,jobs.length)+"%"));
+   btn.setAttribute("aria-label","Xem câu hỏi về "+item.name);
+   btn.addEventListener("click",()=>{setUpskillMode("questions");$("#questionSkillFilter").value=item.key;renderQuestions();$("#questionSkillFilter").focus()});
+   section.append(btn);
+  }groups.append(section);
+ }
+}
+function renderSkillMatrix(){
+ const levels=["1","2","3","4","5","6"],cohorts=levels.map(level=>all.filter(j=>experienceGroup(j.experience_text)===level));
+ const frequencies=cohorts.map(jobs=>new Map(skillFrequency(jobs).map(x=>[x.key,x.count])));
+ const body=$("#matrixRows");body.replaceChildren();
+ levels.forEach((level,i)=>{$("#matrixHead"+level).textContent=level+" năm · "+cohorts[i].length+" JD"+(cohorts[i].length<5?"*":"")});
+ const rows=skillFrequency(cohorts.flat());
+ if(!rows.length){const tr=makeNode("tr"),td=makeNode("td","Chưa có dữ liệu nhóm 1–6 năm.");td.colSpan=7;tr.append(td);body.append(tr);return}
+ for(const skill of rows){
+  const tr=makeNode("tr");tr.append(makeNode("td",skill.name));
+  cohorts.forEach((jobs,i)=>{
+   const count=frequencies[i].get(skill.key)||0,rate=percent(count,jobs.length);
+   const td=makeNode("td",jobs.length?rate+"%":"—");
+   td.title=jobs.length?count+"/"+jobs.length+" JD":"Không có JD";
+   if(jobs.length&&count)td.style.backgroundColor="rgba(43,121,188,"+(rate/100*.35)+")";
+   tr.append(td);
+  });body.append(tr);
+ }
+}
+function questionsForTarget(items,label,ranking,skill="",search=""){
+ const keys=new Set(ranking.map(x=>x.key)),term=qKey(search);
+ return items.filter(q=>q.levels.includes(label)&&keys.has(qKey(q.skill))&&(!skill||qKey(q.skill)===skill)&&(!term||qKey(q.skill+" "+q.question+" "+q.answer).includes(term)));
+}
+function fillQuestionSelect(el,items,selected,placeholder){
+ el.replaceChildren();
+ if(placeholder){const opt=makeNode("option",placeholder);opt.value="";el.append(opt)}
+ for(const item of items){const opt=makeNode("option",item.name);opt.value=item.key;el.append(opt)}
+ el.value=items.some(x=>x.key===selected)?selected:"";
+}
+function questionSkillOptions(){
+ const map=new Map(skillFrequency(all).map(x=>[x.key,x.name]));
+ for(const q of questions)if(!map.has(qKey(q.skill)))map.set(qKey(q.skill),q.skill);
+ return [...map].map(([key,name])=>({key,name})).sort((a,b)=>a.name.localeCompare(b.name,"vi"));
+}
+function questionItem(q){
+ const detail=makeNode("details",undefined,"question-item");
+ detail.append(makeNode("summary",q.question),makeNode("p",q.answer,"q-answer"),makeNode("p",q.levels.join(" · ")+(q.sample?" · Câu mẫu":" · Câu tự thêm"),"q-meta"));
+ const actions=makeNode("div",undefined,"q-row-actions"),edit=makeNode("button","Sửa","secondary"),del=makeNode("button","Xóa","secondary");
+ edit.type=del.type="button";
+ edit.addEventListener("click",()=>openQuestionForm(q));
+ del.addEventListener("click",()=>{
+   if(typeof confirm!=="undefined"&&!confirm("Xóa câu hỏi này?"))return;
+   if(commitQuestions(questions.filter(item=>item.id!==q.id))){
+    if(editingQuestionId===q.id)closeQuestionForm();
+    renderQuestions();$("#questionStatus").textContent="Đã xóa câu hỏi.";
+   }
+ });
+ actions.append(edit,del);detail.append(actions);return detail;
+}
+function renderQuestionGroups(container,items,empty){
+ container.replaceChildren();if(!items.length){container.textContent=empty;return}
+ const groups=new Map();
+ for(const q of items){const key=qKey(q.skill);if(!groups.has(key))groups.set(key,{name:q.skill,items:[]});groups.get(key).items.push(q)}
+ for(const group of [...groups.values()].sort((a,b)=>a.name.localeCompare(b.name,"vi"))){
+   const section=makeNode("section",undefined,"question-group");
+   section.append(makeNode("h3",group.name+" · "+group.items.length+" câu"));
+   for(const q of group.items)section.append(questionItem(q));container.append(section);
+ }
+}
+function renderQuestions(){
+ const {label,ranking}=targetSkillData(),filter=$("#questionSkillFilter");
+ fillQuestionSelect(filter,ranking,filter.value,"Tất cả kỹ năng");
+ const cohortQuestions=questionsForTarget(questions,label,ranking);
+ const visible=questionsForTarget(questions,label,ranking,filter.value,$("#questionSearch").value);
+ $("#questionTitle").textContent="Bộ câu hỏi · "+label+" · "+ranking.length+" kỹ năng ("+cohortQuestions.length+" câu)";
+ renderQuestionGroups($("#questionList"),visible,"Chưa có câu hỏi phù hợp. Bạn có thể tự thêm hoặc chọn câu hỏi mẫu.");
+ // Keep stored questions manageable even if a later Sheet no longer mentions their skill.
+ renderQuestionGroups($("#questionLibraryList"),questions.filter(q=>!cohortQuestions.some(x=>x.id===q.id)),"Mọi câu hỏi đã lưu đều thuộc nhóm đang xem.");
+ if(qStorageError)$("#questionStatus").textContent=qStorageError;
+}
+function setUpskillMode(mode){
+ if(!["skills","gap","questions"].includes(mode))mode="skills";
+ upskillMode=mode;
+ for(const name of ["skills","gap","questions"]){
+  $("#upskill-"+name).hidden=name!==mode;
+  $("#mode-"+name).setAttribute("aria-pressed",String(name===mode));
+ }
+ if(mode==="skills")renderSkillOverview();
+ if(mode==="gap")renderSkillGapAndRoadmap();
+ if(mode==="questions")renderQuestions();
+}
+function renderUpskill(){
+ renderSkillOverview();renderSkillMatrix();
+ if(upskillMode==="questions")renderQuestions();
+}
+function closeQuestionForm(){$("#questionForm").hidden=true;editingQuestionId=null}
+function openQuestionForm(q=null){
+ editingQuestionId=q?q.id:null;
+ const options=questionSkillOptions(),target=targetSkillData();
+ const selected=q?qKey(q.skill):($("#questionSkillFilter").value||target.ranking[0]?.key||"");
+ fillQuestionSelect($("#questionSkill"),options,selected,"Chọn kỹ năng");
+ $("#questionFormTitle").textContent=q?"Sửa câu hỏi":"Thêm câu hỏi";
+ for(let i=0;i<Q_LEVELS.length;i++)$("#qLevel"+i).checked=q?q.levels.includes(Q_LEVELS[i]):Q_LEVELS[i]===target.label;
+ $("#questionText").value=q?q.question:"";$("#questionAnswer").value=q?q.answer:"";
+ $("#questionForm").hidden=false;$("#questionSkill").focus();
+}
+function saveQuestion(event){
+ event.preventDefault();
+ const old=questions.find(q=>q.id===editingQuestionId),option=questionSkillOptions().find(x=>x.key===$("#questionSkill").value);
+ const levels=Q_LEVELS.filter((_,i)=>$("#qLevel"+i).checked);
+ const q=validateQuestion({id:old?old.id:"q_"+(typeof crypto!=="undefined"&&crypto.randomUUID?crypto.randomUUID():Date.now()+"_"+Math.random().toString(36).slice(2)),skill:option?.name||"",levels,question:$("#questionText").value,answer:$("#questionAnswer").value,createdAt:old?old.createdAt:new Date().toISOString().slice(0,10),sample:old?.sample===true});
+ if(!q){$("#questionStatus").textContent="Hãy chọn kỹ năng, ít nhất một nhóm kinh nghiệm và điền câu hỏi + đáp án.";return}
+ if(!old&&questions.length>=Q_MAX){$("#questionStatus").textContent="Kho đã đạt 2.000 câu hỏi.";return}
+ const next=old?questions.map(x=>x.id===old.id?q:x):[...questions,q];
+ if(commitQuestions(next)){closeQuestionForm();renderQuestions();$("#questionStatus").textContent="Đã lưu câu hỏi. Nếu không thuộc nhóm hiện tại, xem mục toàn bộ câu hỏi bên dưới."}
+}
+const QUESTION_EXAMPLES=[
+ ["sample_sql_join","SQL/Database","INNER JOIN và LEFT JOIN khác nhau thế nào? Kiểm thử dữ liệu thiếu bản ghi liên kết ra sao?","INNER JOIN chỉ trả về bản ghi có điều kiện nối phù hợp; LEFT JOIN giữ tất cả bản ghi phía trái, cột phía phải có thể NULL. Kiểm thử trường hợp không có bản ghi khớp, nhiều bản ghi khớp, NULL và số lượng kết quả."],
+ ["sample_api","API test","Bạn thiết kế test cho API tạo đơn hàng như thế nào?","Xác định hợp đồng request/response và mã trạng thái. Kiểm thử dữ liệu hợp lệ, thiếu trường, sai kiểu, giá trị biên, quyền truy cập, lỗi nghiệp vụ và dữ liệu được lưu. Kiểm tra idempotency nếu đặc tả yêu cầu."],
+ ["sample_testplan","Test case/Test plan","Khi thời gian test hạn chế, bạn ưu tiên test case thế nào?","Dựa trên rủi ro: mức ảnh hưởng, xác suất lỗi, luồng quan trọng và phạm vi thay đổi. Ưu tiên smoke và luồng nghiệp vụ chính, sau đó kiểm thử biên và regression có nguy cơ cao. Ghi rõ phần chưa kiểm thử."],
+ ["sample_automation","Automation test","Flaky test là gì và xử lý như thế nào?","Test lúc pass lúc fail dù không có thay đổi liên quan. Điều tra log, trạng thái dữ liệu, timing, phụ thuộc môi trường và test isolation. Dùng điều kiện chờ phù hợp thay vì sleep cố định; sửa nguyên nhân thay vì chỉ tăng retry."],
+ ["sample_playwright","Playwright","Vì sao nên dùng locator và assertion có auto-wait thay vì chờ cứng?","Locator và các assertion web-first có cơ chế thử lại/chờ điều kiện phù hợp; chờ cứng tốn thời gian và có thể không đủ khi môi trường chậm. Chọn locator ổn định theo vai trò, label hoặc test id."],
+ ["sample_agile","Agile/Scrum","QA tham gia làm rõ acceptance criteria trước khi phát triển như thế nào?","Trao đổi về nghiệp vụ, trường hợp biên, điều kiện chấp nhận, khả năng kiểm thử và dữ liệu. Thống nhất ví dụ với team và ghi lại các câu hỏi chưa được giải quyết."]
+];
+function addQuestionExamples(){
+ const names=new Map(questionSkillOptions().map(x=>[x.key,x.name])),ids=new Set(questions.map(q=>q.id));
+ const extra=QUESTION_EXAMPLES.filter(x=>names.has(qKey(x[1]))&&!ids.has(x[0])).map(x=>({id:x[0],skill:names.get(qKey(x[1])),levels:["1 năm","2 năm","3 năm","4 năm","5 năm","6 năm","Trên 5 năm","Entry Level","Intermediate","Expert"],question:x[2],answer:x[3],createdAt:"2026-12-01",sample:true}));
+ if(!extra.length){$("#questionStatus").textContent="Không có câu mẫu mới phù hợp với dữ liệu kỹ năng hiện có.";return}
+ if(questions.length+extra.length>Q_MAX){$("#questionStatus").textContent="Vượt giới hạn 2.000 câu hỏi.";return}
+ if(commitQuestions([...questions,...extra])){renderQuestions();$("#questionStatus").textContent="Đã thêm "+extra.length+" câu mẫu. Đây là câu luyện tập chung, không phân định năng lực theo số năm."}
+}
+function exportQuestions(){
+ const blob=new Blob([JSON.stringify({version:1,questions},null,2)],{type:"application/json;charset=utf-8"});
+ const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="qa-job-tracker-questions.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+async function importQuestions(event){
+ const input=event.target,file=input.files&&input.files[0];if(!file)return;
+ try{
+  if(file.size>4*1024*1024)throw Error("File vượt quá 4 MB.");
+  const items=parseQuestionFile(await file.text()),ids=new Set(questions.map(x=>x.id));
+  const extra=items.filter(x=>!ids.has(x.id));
+  if(questions.length+extra.length>Q_MAX)throw Error("Vượt giới hạn 2.000 câu hỏi.");
+  if(commitQuestions([...questions,...extra])){renderQuestions();$("#questionStatus").textContent="Đã nhập "+extra.length+" câu; bỏ qua "+(items.length-extra.length)+" ID đã có (không ghi đè)."}
+ }catch(e){$("#questionStatus").textContent="Không nhập được: "+e.message}
+ finally{input.value=""}
+}
+
+function renderCareerInsights(){renderComparison();renderSkillGapAndRoadmap();renderUpskill();}
 
 /* Welcome and task navigation: only one panel is visible at a time. */
 const VIEW_NAMES=["overview","explore","compare","roadmap"];
@@ -383,6 +623,7 @@ let activeView="overview";
 function showView(name){
  if(!VIEW_NAMES.includes(name))name="overview";
  activeView=name;
+ if(name==="roadmap")setUpskillMode(upskillMode);
  for(const view of VIEW_NAMES){
    const selected=view===name;
    const panel=$("#view-"+view),tab=$("#tab-"+view);
@@ -413,7 +654,7 @@ function openNextStep(name){
    $("#compareB").value=year;
    $("#compareA").value=year==="3"?"5":"3";
  }
- if(name==="roadmap")$("#targetExperience").value=year;
+ if(name==="roadmap"){$("#targetExperience").value=year;upskillMode="skills"}
  render();
  showView(name);
 }
@@ -534,7 +775,16 @@ $("#role").addEventListener("change",render);
 $("#experience").addEventListener("change",render);
 $("#compareA").addEventListener("change",renderCareerInsights);
 $("#compareB").addEventListener("change",renderCareerInsights);
-$("#targetExperience").addEventListener("change",renderSkillGapAndRoadmap);
+$("#targetExperience").addEventListener("change",()=>{renderSkillGapAndRoadmap();renderUpskill();});
+for(const mode of ["skills","gap","questions"])$("#mode-"+mode).addEventListener("click",()=>setUpskillMode(mode));
+$("#questionSkillFilter").addEventListener("change",renderQuestions);
+$("#questionSearch").addEventListener("input",renderQuestions);
+$("#questionAdd").addEventListener("click",()=>openQuestionForm());
+$("#questionCancel").addEventListener("click",closeQuestionForm);
+$("#questionForm").addEventListener("submit",saveQuestion);
+$("#questionExamples").addEventListener("click",addQuestionExamples);
+$("#questionExport").addEventListener("click",exportQuestions);
+$("#questionImport").addEventListener("change",importQuestions);
 $("#clearChartFilters").addEventListener("click",()=>{selectedSkill="";$("#role").value="";render();$("#clearChartFilters").blur()});$("#location").addEventListener("change",render);$("#region").addEventListener("change",render);$("#age").addEventListener("change",render);
 
 function escapeCsv(x){const s=String(x??"");return /[",\r\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s}

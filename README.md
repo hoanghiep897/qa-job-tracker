@@ -45,13 +45,23 @@ Tabs are accessible buttons (click and keyboard arrow/Home/End) and do not fetch
 
 ---
 
+## Upskill knowledge and personal question bank (December 2026)
+
+The **Lộ trình upskill** tab defaults to all explicit Sheet skills in the chosen experience cohort, ranked by frequency. Three bands (>=70%, 40–<70%, <40%) describe prevalence, **not required vs optional qualifications**. Each skill shows the count and denominator; cohorts under five JD are flagged. Skill Gap and the 30/60/90 practice roadmap remain a separate mode, with all skills available for self-assessment. The comparison tab includes a collapsible 1–6-year matrix, with no-data cells distinguished from 0%, and descriptive increases in mention rates between the selected cohorts.
+
+The third upskill mode, **Bộ câu hỏi**, is a personal editable learning bank with skill and text filters, expandable answers and multi-level assignments. Questions follow the schema `{id, skill, levels, question, answer, createdAt}` (optional sample flag), stored per browser and origin under `qa_job_tracker_question_bank_v1`. There is no server-side write or account sync. JSON export/import supports portable backups; import validates the full file and merges without overwriting existing IDs. Optional example questions are general practice, not JD-sourced or validated for a particular seniority. A separate archive shows saved items outside the current cohort, so a later Sheet update does not orphan them. Data on the old hostname does not automatically transfer to the new hostname.
+
+No change to the sole Google Sheet source, SQLite observation history, or 06:50 Vietnam sync.
+
+---
+
 ## Career & Skill Insights — frontend only
 
 The dashboard now helps compare explicit experience requirements for **3, 4, 5, and 6 years**, as well as other exact year values, `Trên 5 năm`, `Entry Level`, `Intermediate`, `Expert`, missing or unrecognized labels. These are **mutually separate buckets**: a range like `3-5 năm` and the phrase `Trên 5 năm` are never invented as a precise year.
 
 The **Yêu cầu kinh nghiệm** selector filters JD Explorer, bar charts, KPIs and downloaded CSV. The **So sánh kỹ năng theo kinh nghiệm** panel compares two independently selected cohorts (default 3 vs 5 years), using original comma-/semicolon-separated values from `Skill yêu cầu (cho CV)`, not inferred job-title tags. Counts are per distinct JD and percentages use *that cohort's* JD count as denominator. A difference in percentage points is descriptive only. For each cohort, the UI shows its JD sample count and warns when either group has fewer than five jobs. Comparisons use the entire current Sheet snapshot independently of all filters in the JD Explorer, so previously selected filters cannot silently alter the compared cohorts.
 
-**My Skill Gap** lets visitors self-report known skills with checkboxes, selected from the most frequent 25 skill labels for their selected experience target. Skills not checked mean **not self-assessed**, not proven missing. Answers are stored only in browser `localStorage` for that site and are never sent to GitHub, Google Sheet or the SQLite database. The **30/60/90-day learning roadmap** chooses up to six frequently mentioned skills not self-marked as known and proposes small practice tasks, clearly labeled as *suggestions*, not job responsibilities extracted from the original postings. No new columns or additional Google Sheet scraping are required.
+**My Skill Gap** lets visitors self-report known skills with checkboxes, selected from all skill labels for their selected experience target. Skills not checked mean **not self-assessed**, not proven missing. Answers are stored only in browser `localStorage` for that site and are never sent to GitHub, Google Sheet or the SQLite database. The **30/60/90-day learning roadmap** chooses up to six frequently mentioned skills not self-marked as known and proposes small practice tasks, clearly labeled as *suggestions*, not job responsibilities extracted from the original postings. No new columns or additional Google Sheet scraping are required.
 
 The role bucket remains a title-based heuristic. It can misclassify some QA/Automation titles, so consider the sample and examine original JD links before drawing strong conclusions. These statistics describe only the owner-maintained Sheet's current snapshot, not the complete market.
 
